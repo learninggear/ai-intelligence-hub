@@ -1,0 +1,18 @@
+{
+  "editions": [
+    {
+      "date": "2026-12-28",
+      "file": "2026-12-28.json",
+      "title": "AI Horizon — Frontier model controls, cyber capability & protocol integrity",
+      "coverage": "December 21–28, 2026",
+      "editionNumber": "07"
+    },
+    {
+      "date": "2026-12-14",
+      "file": "2026-12-14.json",
+      "title": "AI Horizon — frontier capability, agent control planes & banking implications",
+      "coverage": "December 7–14, 2026",
+      "editionNumber": "05"
+    }
+  ]
+}
