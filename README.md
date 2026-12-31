@@ -29,11 +29,10 @@ npm run dev
 
 ### Deploy to GitHub Pages
 
-1. Create a GitHub repository named `ai-intelligence-hub`.
-2. Push this project to the `main` branch.
-3. In repository **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
-4. The included workflow builds and deploys on every push to `main`.
-5. The Vite base path is configured for the repository name `ai-intelligence-hub`. If you use a different repository name, update `base` in `vite.config.js`.
+1. Push this project to the `main` branch.
+2. In repository **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
+3. The workflow builds the Vite app and deploys the generated `dist/` directory on every push to `main`.
+4. The Vite base path is configured for the repository name `ai-intelligence-hub`. If you use a different repository name, update `base` in `vite.config.js`.
 
 ## Data contract
 
