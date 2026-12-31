@@ -7,7 +7,7 @@ export const PUBLICATIONS = {
     subtitle: 'Architecture & Engineering',
     description: 'Technical intelligence for Azure-first enterprise architecture and engineering.',
     color: 'cyan',
-    manifest: '/data/genai-intelligence/weekly/index.json',
+    manifest: `${import.meta.env.BASE_URL}data/genai-intelligence/weekly/index.json`,
     fallback: '2026-12-28.json'
   },
   horizon: {
@@ -17,7 +17,7 @@ export const PUBLICATIONS = {
     subtitle: 'Strategic & Industry Intelligence',
     description: 'Global AI developments, strategic architecture and banking leadership.',
     color: 'violet',
-    manifest: '/data/ai-horizon/weekly/index.json',
+    manifest: `${import.meta.env.BASE_URL}data/ai-horizon/weekly/index.json`,
     fallback: '2026-12-28.json'
   }
 }
