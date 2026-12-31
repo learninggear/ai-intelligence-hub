@@ -184,7 +184,7 @@ function App() {
             const manifest = normalizeManifest(await response.json(),p)
             editions = await Promise.all(manifest.map(async entry => {
               try {
-                const r = await fetch(`/data/${p.key}/weekly/${entry.file}`)
+                const r = await fetch(`${import.meta.env.BASE_URL}data/${p.key}/weekly/${entry.file}`)
                 if (!r.ok) return null
                 const data = await r.json()
                 return {id:`${id}:${entry.date}`,date:entry.date,data,source:'repository',file:entry.file}
@@ -268,7 +268,7 @@ function App() {
   return <div className={`app-shell ${sidebarCollapsed?'sidebar-collapsed':''} ${mobileNavOpen?'mobile-nav-open':''}`}>
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <aside className="sidebar" aria-label="Main navigation">
-      <div className="brand"><img className="brand-logo" src="/logos/AI%20Horizon%20Intelligence%20Logo.png" alt="AI Horizon Intelligence"/><button className="sidebar-toggle" type="button" aria-label={sidebarCollapsed?'Expand navigation':'Collapse navigation'} aria-expanded={!sidebarCollapsed} onClick={()=>setSidebarCollapsed(!sidebarCollapsed)}>{sidebarCollapsed?<PanelLeftOpen size={17}/>:<PanelLeftClose size={17}/>}</button></div>
+      <div className="brand"><img className="brand-logo" src={`${import.meta.env.BASE_URL}logos/AI%20Horizon%20Intelligence%20Logo.png`} alt="AI Horizon Intelligence"/><button className="sidebar-toggle" type="button" aria-label={sidebarCollapsed?'Expand navigation':'Collapse navigation'} aria-expanded={!sidebarCollapsed} onClick={()=>setSidebarCollapsed(!sidebarCollapsed)}>{sidebarCollapsed?<PanelLeftOpen size={17}/>:<PanelLeftClose size={17}/>}</button></div>
       <div className="side-label">WORKSPACE</div>
       <button className={`nav-link ${pubId==='genai'?'active':''}`} aria-label="GenAI Intelligence" title="GenAI Intelligence" onClick={()=>{setPubId('genai');setActiveSection('all');setSelectedItem(null);setMobileNavOpen(false)}}><BrainCircuit size={17}/><span className="nav-text">GenAI Intelligence</span><span className="nav-count">{datasets.genai.length}</span></button>
       <button className={`nav-link ${pubId==='horizon'?'active':''}`} aria-label="AI Horizon" title="AI Horizon" onClick={()=>{setPubId('horizon');setActiveSection('all');setSelectedItem(null);setMobileNavOpen(false)}}><Globe2 size={17}/><span className="nav-text">AI Horizon</span><span className="nav-count">{datasets.horizon.length}</span></button>
