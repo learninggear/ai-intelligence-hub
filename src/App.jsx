@@ -17,10 +17,16 @@ import { saveLocalEdition, getLocalEditions } from './lib/storage'
 
 const fmt = value => {
   if (!value) return '—'
-  const d = new Date(value)
-  return Number.isNaN(d.getTime()) ? String(value) : d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})
+  const dateParts=String(value).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/)
+  const d=dateParts?new Date(Number(dateParts[1]),Number(dateParts[2])-1,Number(dateParts[3]||1)):new Date(value)
+  if (Number.isNaN(d.getTime())) return String(value)
+  const options=dateParts&&!dateParts[3]?{year:'numeric',month:'long'}:{year:'numeric',month:'short',day:'numeric'}
+  return d.toLocaleDateString(undefined,options)
 }
 const allText = x => JSON.stringify(x).toLowerCase()
+const sortEditions = (a,b) => String(b.date).slice(0,7).localeCompare(String(a.date).slice(0,7)) ||
+  (a.kind==='monthly'&&b.kind!=='monthly'?-1:b.kind==='monthly'&&a.kind!=='monthly'?1:0) ||
+  String(b.date).localeCompare(String(a.date))
 const statusTone = value => {
   const s = String(value || '').toLowerCase()
   if (s.includes('ga') || s.includes('released') || s.includes('stable')) return 'green'
@@ -142,9 +148,356 @@ function ReportPanels({data}) {
   </div>
 }
 
+function SourceReferences({ids,registry}) {
+  return <ul className="source-list">{ids.map((id,index)=>{
+    const source=registry.find(item=>item.source_id===id)
+    const label=source?.title||id
+    return <li key={`${id}-${index}`}>
+      {source?.url?<a href={source.url} target="_blank" rel="noreferrer"><b>{id}</b> · {label}<ArrowUpRight size={13}/></a>:<span>{source?<><b>{id}</b> · {label}</>:<><b>{id}</b> · Unresolved citation</>}</span>}
+      <small>{source?[source.publisher,source.published_or_updated].filter(Boolean).join(' · '):'No matching source record in this bundle'}</small>
+    </li>
+  })}</ul>
+}
+
+function SourceRegistryTable({sources,sourceUsage}) {
+  const [showIds,setShowIds]=useState(false)
+  if (!sources.length) return <p className="muted">No source records supplied.</p>
+  return <div className="source-table-panel">
+    <div className="source-table-toolbar">
+      <span>“Referenced in” shows where each citation is used in this bundle.</span>
+      <button type="button" aria-expanded={showIds} onClick={()=>setShowIds(value=>!value)}>{showIds?'Hide citation IDs':'Show citation IDs'}</button>
+    </div>
+    <div className="source-table-scroll">
+      <table className="source-registry-table">
+        <thead><tr>{showIds&&<th scope="col">Citation ID</th>}<th scope="col">Source</th><th scope="col">Publisher</th><th scope="col">Published / updated</th><th scope="col">Referenced in</th></tr></thead>
+        <tbody>{sources.map((source,index)=>{
+          const contexts=sourceUsage.get(source.source_id)||[]
+          return <tr key={source.source_id||index}>
+            {showIds&&<th scope="row">{source.source_id||`S${index+1}`}</th>}
+            <td>{source.url?<a href={source.url} target="_blank" rel="noreferrer">{source.title||source.url}<ArrowUpRight size={13}/></a>:source.title||'Untitled source'}</td>
+            <td>{source.publisher||'—'}</td>
+            <td>{source.published_or_updated?fmt(source.published_or_updated):'—'}</td>
+            <td>{contexts.length?<div className="source-context-list">{contexts.slice(0,3).map(context=><span key={context}>{context}</span>)}{contexts.length>3&&<details><summary>+{contexts.length-3} more</summary>{contexts.slice(3).map(context=><span key={context}>{context}</span>)}</details>}</div>:<span className="muted">No topic reference found</span>}</td>
+          </tr>})}</tbody>
+      </table>
+    </div>
+  </div>
+}
+
+function MonthlyValue({field,value,registry}) {
+  if (value === null || value === undefined || value === '') return <span className="muted">Not supplied</span>
+  if (Array.isArray(value)) {
+    if (!value.length) return <span className="muted">None supplied (0 entries)</span>
+    if ((field==='source_ids'||field==='sources') && value.every(item=>typeof item==='string')) return <SourceReferences ids={value} registry={registry}/>
+    if (value.every(item=>typeof item!=='object'||item===null)) return <ul className="field-list-items">{value.map((item,index)=><li key={index}>{String(item)}</li>)}</ul>
+    return <div className="field-record-list">{value.map((item,index)=><article className="monthly-record" key={index}><MonthlyValue field={field} value={item} registry={registry}/></article>)}</div>
+  }
+  if (typeof value === 'object') return <MonthlyFields data={value} registry={registry}/>
+  if (field==='url' && /^https?:\/\//i.test(String(value))) return <a href={value} target="_blank" rel="noreferrer">{String(value)}<ArrowUpRight size={13}/></a>
+  return <p className="field-value">{String(value)}</p>
+}
+
+function MonthlyFields({data,registry,exclude=[]}) {
+  if (!data || typeof data!=='object' || Array.isArray(data)) return <MonthlyValue value={data} registry={registry}/>
+  const fields=Object.entries(data).filter(([key])=>!exclude.includes(key))
+  if (!fields.length) return <span className="muted">No additional fields.</span>
+  return <dl className="record-fields monthly-fields">{fields.map(([key,value])=><div className="record-field" key={key}>
+    <dt>{fieldName(key)}</dt><dd><MonthlyValue field={key} value={value} registry={registry}/></dd>
+  </div>)}</dl>
+}
+
+function itemCount(value) {
+  if (Array.isArray(value)) return `${value.length} ${value.length===1?'entry':'entries'}`
+  if (value && typeof value==='object') return `${Object.keys(value).length} fields`
+  return ''
+}
+
+function collectSourceIds(value,ids=[]) {
+  if (Array.isArray(value)) value.forEach(item=>collectSourceIds(item,ids))
+  else if (value&&typeof value==='object') Object.entries(value).forEach(([key,item])=>{
+    if ((key==='source_ids'||key==='sources')&&Array.isArray(item)&&item.every(id=>typeof id==='string')) ids.push(...item)
+    else collectSourceIds(item,ids)
+  })
+  return ids
+}
+
+function collectSourceUsage(data) {
+  const usage=new Map()
+  const addUsage=(value,context)=>{
+    for (const id of collectSourceIds(value)) {
+      const contexts=usage.get(id)||[]
+      if (!contexts.includes(context)) usage.set(id,[...contexts,context])
+    }
+  }
+  const monthly=data.monthly_intelligence&&typeof data.monthly_intelligence==='object'?data.monthly_intelligence:{}
+  for (const [topic,value] of Object.entries(monthly)) {
+    if (!['status','coverage_status','source_edition_ids'].includes(topic)) addUsage(value,`Monthly · ${fieldName(topic)}`)
+  }
+  const weeks=Array.isArray(data.weekly_briefings)?data.weekly_briefings:[]
+  for (const [index,week] of weeks.entries()) {
+    const weekNumber=String(week.week_number??index+1).padStart(2,'0')
+    for (const category of ['now','next','future','action']) {
+      const items=Array.isArray(week[category])?week[category]:week[category]?[week[category]]:[]
+      for (const item of items) {
+        const title=item?.title||item?.name
+        addUsage(item,`Week ${weekNumber} · ${fieldName(category)}${title?` · ${title}`:''}`)
+      }
+    }
+  }
+  if (data.corrections) addUsage(data.corrections,'Corrections')
+  if (data.coverage_audit) addUsage(data.coverage_audit,'Coverage audit')
+  return usage
+}
+
+function CoverageAuditTable({rows,registry}) {
+  if (!Array.isArray(rows)||!rows.length) return <p className="muted">No coverage audit entries supplied.</p>
+  const columns=[...new Set(['area','status','notes',...rows.flatMap(row=>row&&typeof row==='object'?Object.keys(row):[])])].filter(key=>rows.some(row=>row&&typeof row==='object'&&key in row))
+  return <div className="coverage-audit-table-scroll"><table className="coverage-audit-table">
+    <thead><tr>{columns.map(key=><th scope="col" key={key}>{fieldName(key)}</th>)}</tr></thead>
+    <tbody>{rows.map((row,index)=>{
+      const record=row&&typeof row==='object'?row:{}
+      return <tr key={`${record.area||'audit'}-${index}`}>{columns.map((key,columnIndex)=><td key={key}>
+        {key==='status'?<Badge tone={record[key]==='CHECKED'?'green':record[key]==='PARTIAL'?'amber':'red'}>{fieldName(record[key]||'Not supplied')}</Badge>:columnIndex===0?<strong>{record[key]||'—'}</strong>:record[key]&&typeof record[key]==='object'?<MonthlyValue field={key} value={record[key]} registry={registry}/>:record[key]||'—'}
+      </td>)}</tr>
+    })}</tbody>
+  </table></div>
+}
+
+function MonthlySection({title,value,registry,open=false}) {
+  return <details className="monthly-section" open={open}>
+    <summary><span>{fieldName(title)}</span><small>{itemCount(value)}</small></summary>
+    <div className="monthly-section-content"><MonthlyValue field={title} value={value} registry={registry}/></div>
+  </details>
+}
+
+function monthlyPreview(value) {
+  const fromRecord = record => {
+    if (!record || typeof record !== 'object' || Array.isArray(record)) return ''
+    for (const key of ['summary','description','overview','thesis','status','coverage_status','recommendation']) {
+      if (typeof record[key] === 'string' && record[key].trim()) return record[key]
+    }
+    return ''
+  }
+  if (typeof value === 'string') return value
+  if (Array.isArray(value)) {
+    const preview = value.map(item => typeof item === 'string' ? item : fromRecord(item)).find(Boolean)
+    return preview || `${itemCount(value)} in this topic.`
+  }
+  return fromRecord(value) || `${itemCount(value) || 'Topic'} · Open for full details.`
+}
+
+function monthlyTopicEntries(value) {
+  if (Array.isArray(value)) return value.map((entry,index)=>({key:`entry-${index}`,title:null,value:entry,index}))
+  if (value&&typeof value==='object') return Object.entries(value).map(([key,entry],index)=>({key,title:key,value:entry,index}))
+  return [{key:'entry-0',title:null,value,index:0}]
+}
+
+function monthlySubcardTitle(topic,item,index) {
+  if (typeof item==='string') return topic==='companies_to_watch'?item:`Entry ${String(index+1).padStart(2,'0')}`
+  if (!item||typeof item!=='object'||Array.isArray(item)) return `Entry ${String(index+1).padStart(2,'0')}`
+  for (const key of ['title','name','model','company','area','theme','component','id','workload']) {
+    const value=item[key]
+    if (typeof value==='string'&&value.trim()) return value
+  }
+  const label=topic==='top_developments'?'Development':topic==='predictions_review'?'Prediction':topic==='strategic_implications'?'Action':topic==='market_and_infrastructure_signals'?'Signal':topic==='science_and_industry_collaborations'?'Collaboration':'Entry'
+  return `${label} ${String(index+1).padStart(2,'0')}`
+}
+
+function compactMonthlyValue(value) {
+  if (value===null||value===undefined||value==='') return ''
+  if (Array.isArray(value)) {
+    const parts=value.slice(0,2).map(item=>{
+      if (item&&typeof item==='object') return Object.entries(item).filter(([key])=>!['source_ids','sources'].includes(key)).slice(0,2).map(([key,entry])=>`${fieldName(key)}: ${compactMonthlyValue(entry)}`).join(' · ')
+      return String(item)
+    }).filter(Boolean)
+    return `${parts.join(' · ')}${value.length>2?` · +${value.length-2} more`:''}`
+  }
+  if (typeof value==='object') return Object.entries(value).filter(([key])=>!['source_ids','sources'].includes(key)).slice(0,2).map(([key,entry])=>`${fieldName(key)}: ${compactMonthlyValue(entry)}`).join(' · ')
+  return String(value)
+}
+
+function monthlySubcardFields(item) {
+  if (!item||typeof item!=='object'||Array.isArray(item)) return []
+  const preferred=['summary','signal','assessment','capability','development','action','item','prediction','parties','fix','notes','caveat','model_id','modalities','context_window','availability','pricing','license','tags','limitations_and_caveats','required_fields','tracked_protocols']
+  const keys=[...preferred,...Object.keys(item).filter(key=>!['source_ids','sources','title','name','model','company','area','theme','workload','component','id','provider','event_date','date','status','confidence','priority','evidence_type'].includes(key))]
+  return [...new Set(keys)].filter(key=>item[key]!==undefined&&item[key]!==null&&item[key]!=='').slice(0,4).map(key=>[key,item[key]])
+}
+
+function MonthlySubcard({topic,item,index,entryTitle,onOpen}) {
+  const title=entryTitle?fieldName(entryTitle):monthlySubcardTitle(topic,item,index)
+  const record=item&&typeof item==='object'&&!Array.isArray(item)?item:null
+  const metadata=record?['provider','event_date','date','status','confidence','priority','evidence_type'].filter(key=>record[key]&&typeof record[key]!=='object').slice(0,3):[]
+  const fields=monthlySubcardFields(record)
+  const fallback=typeof item==='string'?(topic==='companies_to_watch'?'Company tracked in this month’s watchlist.':item):compactMonthlyValue(item)
+  return <button className="monthly-subcard" type="button" onClick={onOpen}>
+    <span className="monthly-subcard-index">ENTRY {String(index+1).padStart(2,'0')}</span>
+    <strong>{title}</strong>
+    {metadata.length>0&&<span className="monthly-subcard-metadata">{metadata.map(key=><span key={key}><b>{fieldName(key)}:</b> {String(record[key])}</span>)}</span>}
+    {fields.length>0?<span className="monthly-subcard-details">{fields.map(([key,value])=><span key={key}><b>{fieldName(key)}:</b> {compactMonthlyValue(value)}</span>)}</span>:fallback&&<span className="monthly-subcard-details"><span>{fallback}</span></span>}
+    <span className="monthly-subcard-open">Open full details <ArrowUpRight size={14}/></span>
+  </button>
+}
+
+function MonthlyTopicExpanded({topic,value,index,onOpenDetail}) {
+  const entries=monthlyTopicEntries(value)
+  return <article className="monthly-topic-expanded">
+    <div className="monthly-topic-expanded-heading"><span className="eyebrow">TOPIC {String(index+1).padStart(2,'0')}</span><h3>{fieldName(topic)}</h3><small>{itemCount(value)}</small></div>
+    <div className="monthly-subcard-grid">{entries.map(entry=><MonthlySubcard key={entry.key} topic={topic} item={entry.value} index={entry.index} entryTitle={entry.title} onOpen={()=>onOpenDetail({eyebrow:`MONTHLY TOPIC · ${fieldName(topic).toUpperCase()}`,title:entry.title?fieldName(entry.title):monthlySubcardTitle(topic,entry.value,entry.index),field:Array.isArray(value)?topic:entry.key,value:entry.value})}/>)}</div>
+  </article>
+}
+
+function MonthlyDetailDialog({detail,registry,onClose}) {
+  const dialogRef=useRef(null)
+  useEffect(()=>{
+    dialogRef.current?.focus()
+    const closeOnEscape=event=>{if(event.key==='Escape')onClose(null)}
+    window.addEventListener('keydown',closeOnEscape)
+    return ()=>window.removeEventListener('keydown',closeOnEscape)
+  },[onClose])
+  return <div className="detail-backdrop monthly-detail-backdrop" onMouseDown={event=>{if(event.target===event.currentTarget)onClose(null)}}>
+    <section className="monthly-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="monthly-detail-title" tabIndex="-1" ref={dialogRef}>
+      <div className="monthly-detail-heading">
+        <div><span className="eyebrow">{detail.eyebrow}</span><h2 id="monthly-detail-title">{detail.title}</h2></div>
+        <button className="icon-button" type="button" aria-label="Close details" onClick={()=>onClose(null)}><X size={18}/></button>
+      </div>
+      <div className="monthly-detail-content"><MonthlyValue field={detail.field} value={detail.value} registry={registry}/></div>
+    </section>
+  </div>
+}
+
+function WeeklyItemCard({item,category,onOpen}) {
+  const record=item&&typeof item==='object'&&!Array.isArray(item)?item:null
+  const title=record?.title||record?.name||record?.item_id||record?.category||(typeof item==='string'?item:'Briefing item')
+  const summary=record?.summary||record?.detail||record?.description||record?.recommended_action||''
+  const priority=record?.priority
+  return <button className="weekly-item-card" type="button" onClick={onOpen}>
+    <span className="weekly-item-badges"><Badge tone={category==='now'?'red':category==='next'?'amber':category==='future'?'violet':'green'}>{fieldName(category)}</Badge>{priority&&<Badge tone={priority==='P1'?'red':priority==='P2'?'amber':'blue'}>{priority}</Badge>}</span>
+    <strong>{title}</strong>
+    <span className="weekly-item-summary">{summary||'Open this briefing item to review its details and sources.'}</span>
+    <span className="weekly-item-open">Read details <ArrowUpRight size={14}/></span>
+  </button>
+}
+
+function WeeklyBriefingView({week,index,registry,onOpenDetail}) {
+  const categories=['now','next','future','action']
+  const weekNumber=String(week.week_number??index+1).padStart(2,'0')
+  const excluded=['edition_id','week_number','reporting_period','research_cutoff',...categories]
+  const period=week.reporting_period
+  const periodLabel=period?.start&&period?.end?`${fmt(period.start)} – ${fmt(period.end)}`:'Weekly briefing'
+  return <section className="selected-week" aria-label={`Week ${week.week_number??index+1} briefing`}>
+    <div className="selected-week-heading"><div><span className="eyebrow">{week.edition_id||`WEEK ${weekNumber}`}</span><h3>{periodLabel}</h3></div>{week.research_cutoff&&<Badge tone="blue">Cutoff · {fmt(week.research_cutoff)}</Badge>}</div>
+    <div className="weekly-category-grid">{categories.map(category=>{
+      const items=Array.isArray(week[category])?week[category]:week[category]?[week[category]]:[]
+      return <section className={`weekly-category category-${category}`} key={category}>
+        <div className="weekly-category-heading"><h3>{fieldName(category)}</h3><span>{items.length} {items.length===1?'item':'items'}</span></div>
+        {items.length?<div className="weekly-item-grid">{items.map((item,itemIndex)=><WeeklyItemCard key={item?.item_id||itemIndex} item={item} category={category} onOpen={()=>onOpenDetail({eyebrow:`WEEK ${weekNumber} · ${fieldName(category).toUpperCase()}`,title:item?.title||item?.name||item?.item_id||`Briefing item ${itemIndex+1}`,field:category,value:item})}/>)}</div>:<p className="muted">No {category} items for this week.</p>}
+      </section>
+    })}</div>
+    <details className="monthly-section weekly-registers">
+      <summary><span>Other weekly registers & metadata</span><small>{Object.keys(week).filter(key=>!excluded.includes(key)).length} fields</small></summary>
+      <MonthlyFields data={week} registry={registry} exclude={excluded}/>
+    </details>
+  </section>
+}
+
+function MonthlyReader({data}) {
+  const registry=Array.isArray(data.source_registry)?data.source_registry:[]
+  const weekly=Array.isArray(data.weekly_briefings)?data.weekly_briefings:[]
+  const monthly=data.monthly_intelligence&&typeof data.monthly_intelligence==='object'?data.monthly_intelligence:{}
+  const topicMetadata=new Set(['status','coverage_status','source_edition_ids'])
+  const topics=Object.entries(monthly).filter(([key])=>!topicMetadata.has(key))
+  const [topicView,setTopicView]=useState('cards')
+  const [weekView,setWeekView]=useState('selected')
+  const [selectedWeekKey,setSelectedWeekKey]=useState(null)
+  const [detail,setDetail]=useState(null)
+  useEffect(()=>{
+    setTopicView('cards')
+    setWeekView('selected')
+    setSelectedWeekKey(null)
+    setDetail(null)
+  },[data])
+  const weekKey=(week,index)=>week.edition_id||`week-${index}`
+  const requestedWeekIndex=selectedWeekKey===null?weekly.length-1:weekly.findIndex((week,index)=>weekKey(week,index)===selectedWeekKey)
+  const selectedWeekIndex=requestedWeekIndex>=0?requestedWeekIndex:weekly.length-1
+  const selectedWeek=weekly[selectedWeekIndex]
+  const handledRootFields=new Set(['schema_version','publication','year','month','timezone','backfill_metadata','weekly_briefings','monthly_intelligence','source_registry','corrections','coverage_audit'])
+  const additionalFields=Object.fromEntries(Object.entries(data).filter(([key])=>!handledRootFields.has(key)))
+  const sourceIds=collectSourceIds(data)
+  const unresolvedSources=[...new Set(sourceIds)].filter(id=>!registry.some(source=>source.source_id===id))
+  const sourceUsage=collectSourceUsage(data)
+  const month=getDate(data)
+  return <div className="monthly-reader">
+    <section className="monthly-group" aria-labelledby="monthly-intelligence-title">
+      <div className="monthly-group-heading"><div><span className="eyebrow">MONTHLY SYNTHESIS</span><h2 id="monthly-intelligence-title">Monthly intelligence</h2><p className="monthly-group-description">Read a topic at a time or scan topic and record cards together. Open any card for every available field and linked citations.</p></div><Badge tone="cyan">{topics.length} topics</Badge></div>
+      <nav className="monthly-topic-index" aria-label="Monthly intelligence topics">
+        {topics.map(([key,value],index)=><button type="button" key={key} onClick={()=>setDetail({eyebrow:`MONTHLY TOPIC ${String(index+1).padStart(2,'0')}`,title:fieldName(key),field:key,value})}>{fieldName(key)}<span>{Array.isArray(value)?value.length:''}</span></button>)}
+      </nav>
+      <div className="monthly-topic-toolbar" role="group" aria-label="Monthly topic display">
+        <span>{topicView==='cards'?'Choose a topic to read its details':'All topic details are expanded below'}</span>
+        <div><button type="button" className={topicView==='cards'?'active':''} aria-pressed={topicView==='cards'} onClick={()=>setTopicView('cards')}>Topic cards</button><button type="button" className={topicView==='all'?'active':''} aria-pressed={topicView==='all'} onClick={()=>setTopicView('all')}>Read all topics</button></div>
+      </div>
+      {topicView==='cards'?<div className="monthly-topic-grid">{topics.map(([key,value],index)=><button type="button" className="monthly-topic-card" key={key} onClick={()=>setDetail({eyebrow:`MONTHLY TOPIC ${String(index+1).padStart(2,'0')}`,title:fieldName(key),field:key,value})}>
+        <span className="monthly-topic-card-top"><span>TOPIC {String(index+1).padStart(2,'0')}</span><span>{itemCount(value)}</span></span>
+        <strong>{fieldName(key)}</strong><span className="monthly-topic-preview">{monthlyPreview(value)}</span>
+        <span className="monthly-topic-open">Open topic <ArrowUpRight size={14}/></span>
+      </button>)}</div>:<div className="monthly-topic-all-grid">{topics.map(([key,value],index)=><MonthlyTopicExpanded key={key} topic={key} value={value} index={index} onOpenDetail={setDetail}/>)}</div>}
+    </section>
+
+    <section className="monthly-group" aria-labelledby="weekly-briefings-title">
+      <div className="monthly-group-heading"><div><span className="eyebrow">WEEK-BY-WEEK</span><h2 id="weekly-briefings-title">Weekly briefings</h2><p className="monthly-group-description">Select a week, then open any Now, Next, Future or Action card for its full details.</p></div><Badge tone="violet">{weekly.length} weeks</Badge></div>
+      {!weekly.length?<p className="muted">No weekly briefings supplied.</p>:<>
+        <div className="monthly-topic-toolbar weekly-view-toolbar" role="group" aria-label="Weekly briefing display">
+          <span>{weekView==='selected'?'Read one selected week':'All weekly briefings in sequence'}</span>
+          <div><button type="button" className={weekView==='selected'?'active':''} aria-pressed={weekView==='selected'} onClick={()=>setWeekView('selected')}>Choose a week</button><button type="button" className={weekView==='all'?'active':''} aria-pressed={weekView==='all'} onClick={()=>setWeekView('all')}>Read all weeks</button></div>
+        </div>
+        {weekView==='selected'&&<div className="weekly-picker" role="group" aria-label="Choose weekly briefing">
+          {weekly.map((week,index)=>{
+            const period=week.reporting_period
+            const periodLabel=period?.start&&period?.end?`${fmt(period.start)} – ${fmt(period.end)}`:`Week ${String(week.week_number??index+1).padStart(2,'0')}`
+            const key=weekKey(week,index)
+            return <button type="button" key={key} className={index===selectedWeekIndex?'active':''} aria-pressed={index===selectedWeekIndex} onClick={()=>setSelectedWeekKey(key)}>
+              <strong>Week {String(week.week_number??index+1).padStart(2,'0')}</strong><span>{periodLabel}</span>
+            </button>
+          })}
+        </div>}
+        <div className={weekView==='all'?'all-weeks-list':'single-week-view'}>
+          {weekView==='all'?weekly.map((week,index)=><WeeklyBriefingView key={weekKey(week,index)} week={week} index={index} registry={registry} onOpenDetail={setDetail}/>):selectedWeek&&<WeeklyBriefingView week={selectedWeek} index={selectedWeekIndex} registry={registry} onOpenDetail={setDetail}/>}
+        </div>
+      </>}
+    </section>
+
+    <section className="monthly-group" aria-labelledby="source-register-title">
+      <div className="monthly-group-heading"><div><span className="eyebrow">CITATIONS</span><h2 id="source-register-title">Source register</h2><p className="monthly-group-description">Citation IDs shown in the briefings map to these source titles, publishers, dates and links.</p></div><Badge>{registry.length} sources</Badge></div>
+      {unresolvedSources.length>0&&<p className="monthly-source-warning" role="note">The following source IDs are referenced but missing from this bundle's source register: {unresolvedSources.join(', ')}. They remain visible in the briefing but cannot link to source details.</p>}
+      <SourceRegistryTable sources={registry} sourceUsage={sourceUsage}/>
+    </section>
+
+    <section className="monthly-group monthly-audit-group">
+      <div className="monthly-group-heading"><div><span className="eyebrow">TRANSPARENCY</span><h2>Corrections & coverage audit</h2></div></div>
+      <MonthlySection title="Corrections" value={data.corrections} registry={registry}/>
+      <div className="coverage-audit-panel"><h3>Coverage audit</h3><CoverageAuditTable rows={data.coverage_audit} registry={registry}/></div>
+    </section>
+
+    {Object.keys(additionalFields).length>0&&<section className="monthly-group">
+      <div className="monthly-group-heading"><div><span className="eyebrow">ADDITIONAL DATA</span><h2>Other dataset fields</h2></div><Badge>{Object.keys(additionalFields).length} fields</Badge></div>
+      <MonthlyFields data={additionalFields} registry={registry}/>
+    </section>}
+    <details className="report-panel report-context monthly-context">
+      <summary className="report-panel-heading"><h2>Dataset details</h2><span>{month}</span></summary>
+      <MonthlyFields data={{schema_version:data.schema_version,publication:data.publication,year:data.year,month:data.month,timezone:data.timezone,status:monthly.status,coverage_status:monthly.coverage_status,source_edition_ids:monthly.source_edition_ids}} registry={registry}/>
+    </details>
+    {data.backfill_metadata&&<details className="report-panel report-context monthly-scope">
+      <summary className="report-panel-heading"><h2>Research scope & limitations</h2><span>{data.backfill_metadata.coverage_status?fieldName(data.backfill_metadata.coverage_status):'Coverage status not supplied'}</span></summary>
+      <MonthlyFields data={data.backfill_metadata} registry={registry}/>
+    </details>}
+    {detail&&<MonthlyDetailDialog detail={detail} registry={registry} onClose={setDetail}/>}
+  </div>
+}
+
 function App() {
   const [pubId,setPubId] = useState('genai')
   const [datasets,setDatasets] = useState({genai:[],horizon:[]})
+  const [loadErrors,setLoadErrors] = useState({genai:[],horizon:[]})
   const [activeEdition,setActiveEdition] = useState({genai:null,horizon:null})
   const [activeSection,setActiveSection] = useState('all')
   const [query,setQuery] = useState('')
@@ -175,35 +528,55 @@ function App() {
     let alive = true
     async function load() {
       const next = {}
+      const errors = {}
       for (const id of ['genai','horizon']) {
         const p = PUBLICATIONS[id]
         let editions = []
-        try {
-          const response = await fetch(p.manifest)
-          if (response.ok) {
+        errors[id] = []
+        for (const source of [
+          {manifest:p.monthlyManifest,kind:'monthly'},
+          {manifest:p.manifest,kind:'weekly'}
+        ]) {
+          try {
+            const response = await fetch(source.manifest)
+            if (!response.ok) {
+              if (source.kind==='monthly'||response.status!==404) errors[id].push(`${source.kind} edition index failed to load (HTTP ${response.status}).`)
+              continue
+            }
+            if (!response.headers.get('content-type')?.includes('json')) {
+              if (source.kind==='monthly') errors[id].push(`${source.kind} edition index did not return JSON.`)
+              continue
+            }
             const manifest = normalizeManifest(await response.json(),p)
-            editions = await Promise.all(manifest.map(async entry => {
-              try {
-                const r = await fetch(`${import.meta.env.BASE_URL}data/${p.key}/weekly/${entry.file}`)
-                if (!r.ok) return null
-                const data = await r.json()
-                return {id:`${id}:${entry.date}`,date:entry.date,data,source:'repository',file:entry.file}
-              } catch { return null }
+            const rows = await Promise.all(manifest.map(async entry => {
+              const filePath=entry.path||`${source.kind==='monthly'?'monthly/':'weekly/'}${entry.file}`
+              const response=await fetch(`${import.meta.env.BASE_URL}data/${p.key}/${filePath}`)
+              if (!response.ok) {
+                errors[id].push(`${entry.file} failed to load (HTTP ${response.status}).`)
+                return null
+              }
+              const data=await response.json()
+              return {id:`${id}:${entry.date}`,date:entry.date,data,source:'repository',file:entry.file,kind:source.kind}
             }))
-            editions = editions.filter(Boolean)
+            editions.push(...rows.filter(Boolean))
+          } catch (error) {
+            errors[id].push(`${source.kind} editions could not be loaded: ${error.message}`)
           }
-        } catch {}
+        }
         try {
           const local = await getLocalEditions(id)
           for (const row of local) {
             const date = getDate(row.data)
-            if (!editions.some(e => e.date === date)) editions.push({id:row.id,date,data:row.data,source:'browser',file:row.fileName})
+            if (!editions.some(e => e.date === date)) editions.push({id:row.id,date,data:row.data,source:'browser',file:row.fileName,kind:Array.isArray(row.data.weekly_briefings)?'monthly':'weekly'})
           }
-        } catch {}
-        next[id] = editions.sort((a,b) => String(b.date).localeCompare(String(a.date)))
+        } catch (error) {
+          errors[id].push(`Browser editions could not be loaded: ${error.message}`)
+        }
+        next[id] = editions.sort(sortEditions)
       }
       if (!alive) return
       setDatasets(next)
+      setLoadErrors(errors)
       setActiveEdition({genai:next.genai[0]?.id || null,horizon:next.horizon[0]?.id || null})
     }
     load()
@@ -250,10 +623,10 @@ function App() {
         const local = await getLocalEditions(id)
         for (const row of local) {
           const date = getDate(row.data)
-          if (!next[id].some(e => e.date === date)) next[id].push({id:row.id,date,data:row.data,source:'browser',file:row.fileName})
+          if (!next[id].some(e => e.date === date)) next[id].push({id:row.id,date,data:row.data,source:'browser',file:row.fileName,kind:Array.isArray(row.data.weekly_briefings)?'monthly':'weekly'})
         }
-        next[id].sort((a,b)=>String(b.date).localeCompare(String(a.date)))
-      } catch {}
+        next[id].sort(sortEditions)
+      } catch (error) { errors.push(`Could not refresh browser editions for ${id}: ${error.message}`) }
     }
     setDatasets(next)
     setActiveEdition({genai:next.genai[0]?.id || null,horizon:next.horizon[0]?.id || null})
@@ -289,17 +662,18 @@ function App() {
           <button aria-current={pubId==='genai'?'page':undefined} className={pubId==='genai'?'top-tab active':'top-tab'} onClick={()=>{setPubId('genai');setActiveSection('all');setSelectedItem(null)}}><BrainCircuit size={14}/> GenAI</button>
           <button aria-current={pubId==='horizon'?'page':undefined} className={pubId==='horizon'?'top-tab active':'top-tab'} onClick={()=>{setPubId('horizon');setActiveSection('all');setSelectedItem(null)}}><Globe2 size={14}/> AI Horizon</button>
         </nav>
-        <div className="top-actions"><div className="live-label"><span className="status-dot"/> WEEKLY EDITIONS</div><button className="icon-button" type="button" aria-label={`Switch to ${dark?'light':'dark'} theme`} onClick={()=>setDark(!dark)}>{dark?<Sun size={17}/>:<Moon size={17}/>}</button><button className="upload-top" onClick={()=>setUploadOpen(true)}><Upload size={15}/> Upload JSON</button></div>
+        <div className="top-actions"><div className="live-label"><span className="status-dot"/> MONTHLY + WEEKLY EDITIONS</div><button className="icon-button" type="button" aria-label={`Switch to ${dark?'light':'dark'} theme`} onClick={()=>setDark(!dark)}>{dark?<Sun size={17}/>:<Moon size={17}/>}</button><button className="upload-top" onClick={()=>setUploadOpen(true)}><Upload size={15}/> Upload JSON</button></div>
       </header>
 
       <div id="main-content" tabIndex="-1">
+        {loadErrors[pubId]?.length>0&&<div className="notice error load-notice" role="alert"><CircleAlert size={16}/><div>{loadErrors[pubId].map((message,index)=><p key={index}>{message}</p>)}</div></div>}
         <PublicationView publication={pub} edition={current} editions={datasets[pubId]||[]} onEdition={id=>{setActiveEdition(x=>({...x,[pubId]:id}));setActiveSection('all');setSelectedItem(null)}} sections={sections} filtered={filtered} signals={signals} actions={getActions(currentData)} activeSection={activeSection} setActiveSection={setActiveSection} query={query} setQuery={setQuery} actionFilter={actionFilter} setActionFilter={setActionFilter} collapsedSections={collapsedSections} setCollapsedSections={setCollapsedSections} onSelect={setSelectedItem} selectedItem={selectedItem}/>
       </div>
     </main>
 
     {uploadOpen && <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setUploadOpen(false)}}>
       <div className="modal">
-        <div className="modal-head"><div><span className="eyebrow">PHASE 1 · MANUAL INGESTION</span><h2>Upload weekly editions</h2><p>Import one or both publication JSON files.</p></div><button className="icon-button" onClick={()=>setUploadOpen(false)}><X size={18}/></button></div>
+        <div className="modal-head"><div><span className="eyebrow">PHASE 1 · MANUAL INGESTION</span><h2>Upload editions</h2><p>Import monthly bundles or individual weekly JSON files.</p></div><button className="icon-button" onClick={()=>setUploadOpen(false)}><X size={18}/></button></div>
         <div className="dropzone" onClick={()=>fileRef.current?.click()} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();handleFiles(e.dataTransfer.files)}}>
           <div className="drop-icon"><FileJson size={24}/></div><b>Drop JSON editions here</b><span>or click to browse · multiple files supported</span><small>GenAI Intelligence and AI Horizon are detected separately.</small>
           <input ref={fileRef} type="file" accept=".json,application/json" multiple hidden onChange={e=>handleFiles(e.target.files)}/>
@@ -307,7 +681,7 @@ function App() {
         {uploadState.busy && <div className="upload-progress"><span className="spinner"/> {uploadState.message}</div>}
         {uploadState.message && !uploadState.busy && <div className="notice success"><Check size={16}/><span>{uploadState.message}</span></div>}
         {uploadState.errors.length>0 && <div className="notice error"><CircleAlert size={16}/><div>{uploadState.errors.map((x,i)=><p key={i}>{x}</p>)}</div></div>}
-        <div className="modal-note"><ShieldCheck size={17}/><span><b>Important:</b> uploads are stored in this browser's IndexedDB only. They are not pushed to GitHub and are not visible to other readers. To publish globally, add the JSON file and update the matching weekly manifest in the repository.</span></div>
+        <div className="modal-note"><ShieldCheck size={17}/><span><b>Important:</b> uploads are stored in this browser's IndexedDB only. They are not pushed to GitHub and are not visible to other readers. To publish globally, add the JSON file and update the matching monthly or weekly index in the repository.</span></div>
         <div className="modal-actions"><button className="secondary-button" onClick={()=>setUploadOpen(false)}>Close</button><button className="primary-button" onClick={()=>fileRef.current?.click()}><Upload size={15}/> Choose files</button></div>
       </div>
     </div>}
@@ -341,7 +715,7 @@ function Overview({datasets,onOpen,onUpload}) {
       {signals.slice(0,6).map((s,i)=><div className="signal-card" key={i}><div className="signal-top"><Badge tone={s._pub==='genai'?'cyan':'violet'}>{s._pub==='genai'?'GENAI INTELLIGENCE':'AI HORIZON'}</Badge><Badge tone={actionTone(s.action)}>{s.action||'MONITOR'}</Badge></div><h3>{signalTitle(s)}</h3><p>{signalDetail(s)}</p></div>)}
       {!signals.length && <Empty title="No editions loaded" detail="Upload weekly JSON editions to populate the intelligence overview."/>}
     </div>
-    <div className="upload-callout"><div className="callout-icon"><FileUp size={20}/></div><div><b>Weekly publishing is intentionally simple</b><p>Upload each publication's JSON edition. For shared access, commit the file and manifest to GitHub.</p></div><button className="secondary-button" onClick={onUpload}>Upload editions <ArrowUpRight size={15}/></button></div>
+    <div className="upload-callout"><div className="callout-icon"><FileUp size={20}/></div><div><b>Monthly bundles and weekly editions</b><p>Commit each publication's JSON file and matching index to GitHub for shared access.</p></div><button className="secondary-button" onClick={onUpload}>Upload editions <ArrowUpRight size={15}/></button></div>
   </div>
 }
 
@@ -376,11 +750,19 @@ function PublicationCard({kind,data,count,onClick}) {
 }
 function PublicationView({publication,edition,editions,onEdition,sections,filtered,signals,actions,activeSection,setActiveSection,query,setQuery,actionFilter,setActionFilter,collapsedSections,setCollapsedSections,onSelect,selectedItem}) {
   const data=edition?.data
+  const isMonthly=Array.isArray(data?.weekly_briefings)
   const actionTotal=actions.length||sections.reduce((n,s)=>n+sectionItems(s).length,0)
   return <div className="content pub-view">
-    {!data ? <Empty title="No edition available" detail="Upload this publication's weekly JSON file to begin."/> : <>
+    {!data ? <Empty title="No edition available" detail="No publication editions are currently available."/> : isMonthly ? <>
+      <section className={`briefing-header ${publication.id} monthly-briefing-header`} aria-labelledby="briefing-title">
+        <div className="briefing-topline"><span className="eyebrow">{publication.name} · MONTHLY BRIEFING</span><div className="briefing-tools"><Badge tone={edition.source==='browser'?'amber':'green'}>{edition.source==='browser'?'BROWSER IMPORT':'PUBLISHED EDITION'}</Badge><SelectField id="edition-select" label="Choose edition" value={edition?.id||''} onChange={e=>onEdition(e.target.value)}>{editions.map(x=><option value={x.id} key={x.id}>{x.date} · {x.kind==='monthly'||Array.isArray(x.data?.weekly_briefings)?'Monthly':'Weekly'}{x.source==='browser'?' · Browser import':''}</option>)}</SelectField></div></div>
+        <div className="briefing-title-row"><div><h1 id="briefing-title">{data.publication||publication.name} · {data.year}-{String(data.month).padStart(2,'0')}</h1><p>Monthly analysis with {data.weekly_briefings.length} categorized weekly briefings, source records and coverage details.</p></div><div className="briefing-date"><CalendarDays size={15}/><span>{fmt(getDate(data))}</span></div></div>
+        <div className="briefing-foot"><span><CalendarDays size={14}/>{data.backfill_metadata?.reporting_scope||`${data.year}-${String(data.month).padStart(2,'0')}`}</span><span><Activity size={14}/>Research cutoff: {data.backfill_metadata?.research_cutoff?fmt(data.backfill_metadata.research_cutoff):'not supplied'}</span><span><Zap size={14}/>{signals.length} weekly items</span><span><BookOpen size={14}/>{Object.keys(data.monthly_intelligence||{}).filter(key=>!['status','coverage_status','source_edition_ids'].includes(key)).length} monthly topics</span></div>
+      </section>
+      <MonthlyReader data={data}/>
+    </> : <>
       <section className={`briefing-header ${publication.id}`} aria-labelledby="briefing-title">
-        <div className="briefing-topline"><span className="eyebrow">{publication.name} · WEEKLY BRIEFING</span><div className="briefing-tools"><Badge tone={edition.source==='browser'?'amber':'green'}>{edition.source==='browser'?'BROWSER IMPORT':'PUBLISHED EDITION'}</Badge><SelectField id="edition-select" label="Choose weekly edition" value={edition?.id||''} onChange={e=>onEdition(e.target.value)}>{editions.map(x=><option value={x.id} key={x.id}>{x.date} {x.source==='browser'?'· Browser import':''}</option>)}</SelectField></div></div>
+        <div className="briefing-topline"><span className="eyebrow">{publication.name} · WEEKLY BRIEFING</span><div className="briefing-tools"><Badge tone={edition.source==='browser'?'amber':'green'}>{edition.source==='browser'?'BROWSER IMPORT':'PUBLISHED EDITION'}</Badge><SelectField id="edition-select" label="Choose edition" value={edition?.id||''} onChange={e=>onEdition(e.target.value)}>{editions.map(x=><option value={x.id} key={x.id}>{x.date} · {x.kind==='monthly'||Array.isArray(x.data?.weekly_briefings)?'Monthly':'Weekly'}{x.source==='browser'?' · Browser import':''}</option>)}</SelectField></div></div>
         <div className="briefing-title-row"><div><h1 id="briefing-title">{data.title||publication.name}</h1><p>{data.theme||publication.description}</p></div><div className="briefing-date"><CalendarDays size={15}/><span>{fmt(getDate(data))}</span></div></div>
         <div className="briefing-foot"><span><CalendarDays size={14}/>{getCoverage(data)}</span><span><Activity size={14}/><span className="briefing-cutoff">Cutoff: {getCutoff(data)}</span></span><span><Zap size={14}/>{signals.length} signals</span><span><BookOpen size={14}/>{sections.length} topics</span><span><Check size={14}/>{actionTotal} actions</span></div>
       </section>

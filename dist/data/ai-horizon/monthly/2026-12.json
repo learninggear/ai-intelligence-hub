@@ -1,0 +1,2538 @@
+{
+  "schema_version": "1.0",
+  "publication": "AI Horizon",
+  "year": 2026,
+  "month": "12",
+  "timezone": "America/Phoenix",
+  "backfill_metadata": {
+    "generated_at": "2026-12-30",
+    "reporting_scope": "2026-12-01 through 2026-12-31 (Dec 31 not yet observed)",
+    "method": "Historical reconstruction from accessible dated sources and the available truncated prior run preview.",
+    "coverage_status": "PARTIAL — expanded discovery sweep; not exhaustive and some primary sources/repositories/regions remain unchecked.",
+    "limitations": [
+      "Earlier weekly JSON payloads were not available in full; these are reconstructed weekly windows, not verbatim archived runs.",
+      "The final reporting window ends Dec 31, which is future relative to the Dec 30 generation cutoff; it is marked partial.",
+      "No persistent archive write was verified; these are downloadable artifacts.",
+      "No comprehensive global sweep of every provider, regulator, CVE, GitHub project or incident register is claimed."
+    ],
+    "rerun_date": "2026-12-30",
+    "research_cutoff": "2026-12-30T23:59:00-07:00",
+    "scope": "Expanded December 2026 backfill using the newly strengthened discovery, model-register, agentic-register and benchmarking requirements.",
+    "important_limitations": [
+      "The December 28 prior automation output was truncated; original full weekly editions could not be recovered verbatim. Existing five weekly windows are retained as reconstructed editions, not represented as original complete transcripts.",
+      "December 31, 2026 is outside the research cutoff and has not been covered.",
+      "Some new entries were identified through secondary release indexes and ecosystem/security digests; they are explicitly marked for primary-source verification.",
+      "No persistent external archive write was verified; these are downloadable JSON artifacts."
+    ]
+  },
+  "weekly_briefings": [
+    {
+      "edition_id": "AIH-2026-12-W1",
+      "week_number": 1,
+      "reporting_period": {
+        "start": "2026-12-01",
+        "end": "2026-12-06"
+      },
+      "research_cutoff": "2026-12-30T12:00:00-07:00",
+      "now": [
+        {
+          "item_id": "AIH-01",
+          "category": "NOW",
+          "title": "Amazon–Lila Sciences AI discovery partnership",
+          "summary": "Amazon plans up to $100m for AI-assisted robotic-lab materials discovery, including data-centre cooling and lower-carbon fuels.",
+          "source_ids": [
+            "S8"
+          ],
+          "priority": "P1",
+          "confidence": "HIGH",
+          "event_date": "2026-12-01",
+          "maturity": "Partnership announced; broader AWS platform expected H2 2027"
+        },
+        {
+          "item_id": "AIH-02",
+          "category": "NOW",
+          "title": "Chip export controls complicate AI infrastructure financing",
+          "summary": "Lenders scrutinise chip licensing and end-use exposure in Asian AI data-centre projects; financing delays were reported.",
+          "source_ids": [
+            "S9"
+          ],
+          "priority": "P1",
+          "confidence": "HIGH",
+          "event_date": "2026-12-04",
+          "maturity": "Reported market impact"
+        }
+      ],
+      "next": [
+        {
+          "item_id": "AIH-03",
+          "category": "NEXT",
+          "title": "Closed-loop AI scientific discovery",
+          "summary": "Models propose experiments, robotic labs execute them and AI analyses results; watch reproducibility, IP terms and AWS platform delivery.",
+          "source_ids": [
+            "S8"
+          ],
+          "priority": "P2",
+          "confidence": "MEDIUM"
+        }
+      ],
+      "future": [
+        {
+          "item_id": "AIH-04",
+          "category": "FUTURE",
+          "title": "Export-control-aware compute finance",
+          "summary": "EVIDENCE-BACKED TREND; 12–36 months. Licensing uncertainty may affect lender diligence, project timing and cross-border compute economics.",
+          "source_ids": [
+            "S9"
+          ],
+          "priority": "P1",
+          "confidence": "MEDIUM",
+          "horizon": "12–36 months",
+          "forecast_label": "EVIDENCE-BACKED TREND",
+          "probability": "MEDIUM"
+        }
+      ],
+      "action": [
+        {
+          "item_id": "AIH-05",
+          "category": "ACTION",
+          "title": "Add chip provenance and end-use to infrastructure diligence",
+          "summary": "INVESTIGATE: verify chip origin, licence status, customer end-use and remote-compute arrangements before financing.",
+          "source_ids": [
+            "S9"
+          ],
+          "priority": "P1",
+          "confidence": "HIGH",
+          "recommended_action": "INVESTIGATE"
+        }
+      ],
+      "next_7_day_outlook": [],
+      "coverage_audit": [
+        {
+          "area": "Publication scope for this reporting week",
+          "status": "PARTIAL",
+          "notes": "Reconstructed from accessible sources; this is not a verbatim saved weekly run."
+        }
+      ],
+      "security_incidents": [],
+      "sources": [
+        "S8",
+        "S9"
+      ],
+      "model_registry_updates": [
+        {
+          "model": "Qwen4-35B-A3B",
+          "provider": "Alibaba",
+          "event_date": "2026-12-04",
+          "status": "open weights released",
+          "modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "context_window": "1,048,576 tokens (source-reported)",
+          "license": "Apache-2.0 (source-reported)",
+          "tags": [
+            "multimodal",
+            "open weights",
+            "long context"
+          ],
+          "source_ids": [
+            "src-dec-models-02",
+            "src-dec-roundup-01"
+          ],
+          "evidence_type": "provider/model-card claims summarized by secondary indexes",
+          "confidence": "MEDIUM"
+        },
+        {
+          "model": "GLM-5.4",
+          "provider": "Z.ai",
+          "event_date": "2026-12-02",
+          "status": "API released; weights planned",
+          "context_window": "1M tokens (source-reported)",
+          "pricing": "Reported $1.40/M input, $4.40/M output",
+          "tags": [
+            "coding",
+            "agentic AI",
+            "reasoning"
+          ],
+          "source_ids": [
+            "src-dec-models-02",
+            "src-dec-roundup-02"
+          ],
+          "evidence_type": "provider announcement summarized by secondary indexes",
+          "confidence": "MEDIUM"
+        },
+        {
+          "model": "Ergo",
+          "provider": "Amazon",
+          "event_date": "2026-12-01",
+          "status": "announced; Bedrock availability reported",
+          "tags": [
+            "open-weight",
+            "agentic coding",
+            "professional work"
+          ],
+          "source_ids": [
+            "src-dec-market-02"
+          ],
+          "evidence_type": "Reuters reporting of company announcement",
+          "confidence": "MEDIUM",
+          "notes": "Trainium3SR throughput and efficiency statements are provider claims, not independent benchmark results."
+        }
+      ],
+      "agentic_ai_updates": [
+        {
+          "name": "AWS AgentCore managed tool connections",
+          "provider": "AWS",
+          "event_date": "2026-12-02",
+          "status": "public preview",
+          "capability": "Managed external tool connections for AgentCore harness",
+          "source_ids": [
+            "src-dec-agent-01"
+          ],
+          "confidence": "LOW",
+          "notes": "Secondary ecosystem digest lead; primary AWS release note not independently checked."
+        },
+        {
+          "name": "LangSmith Tool Gateway",
+          "provider": "LangChain",
+          "event_date": "2026-12-02",
+          "status": "public beta",
+          "capability": "Managed tool gateway for agent platform",
+          "source_ids": [
+            "src-dec-agent-01"
+          ],
+          "confidence": "LOW",
+          "notes": "Secondary ecosystem digest lead; primary release note not independently checked."
+        },
+        {
+          "name": "ngrok MCP Gateway",
+          "provider": "ngrok",
+          "event_date": "2026-12-01",
+          "status": "announced",
+          "capability": "MCP gateway via AI Gateway",
+          "source_ids": [
+            "src-dec-agent-01"
+          ],
+          "confidence": "LOW",
+          "notes": "Secondary ecosystem digest lead."
+        },
+        {
+          "name": "Agent Plugins 1.0.0",
+          "provider": "Agent Plugins ecosystem",
+          "event_date": "2026-12-05",
+          "status": "release reported",
+          "capability": "Vendor-neutral packaging format for agent plugins and skills",
+          "source_ids": [
+            "src-dec-agent-01"
+          ],
+          "confidence": "LOW",
+          "notes": "Secondary ecosystem digest lead; verify project governance and license."
+        },
+        {
+          "name": "Gemini CLI A2A server authentication update",
+          "provider": "Google",
+          "event_date": "2026-12-02",
+          "status": "release reported",
+          "capability": "Bearer-token authentication and input validation for A2A server",
+          "source_ids": [
+            "src-dec-agent-02"
+          ],
+          "confidence": "MEDIUM",
+          "notes": "Upgrade guidance should be checked against official release and affected versions."
+        },
+        {
+          "name": "Claude Code remote MCP connector registration",
+          "provider": "Anthropic",
+          "event_date": "2026-12-03",
+          "status": "release reported",
+          "capability": "CLI support to register remote MCP server as claude.ai connector",
+          "source_ids": [
+            "src-dec-agent-01"
+          ],
+          "confidence": "LOW",
+          "notes": "Secondary ecosystem digest lead."
+        }
+      ],
+      "model_benchmarking": {
+        "benchmark_date": "2026-12-30",
+        "models_compared": [],
+        "independent_leaderboards": [],
+        "provider_reported_results": [],
+        "benchmark_results": [],
+        "banking_workload_evaluations": [
+          {
+            "workload": "Loan/document extraction",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "field accuracy",
+              "exception recall",
+              "evidence fidelity",
+              "PII leakage",
+              "reviewer effort",
+              "cost per accepted outcome"
+            ]
+          },
+          {
+            "workload": "Policy retrieval and RAG",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "recall@k",
+              "precision@k",
+              "faithfulness",
+              "citation correctness",
+              "prompt-injection resilience"
+            ]
+          },
+          {
+            "workload": "Covenant analysis and credit memo support",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "clause recall",
+              "calculation accuracy",
+              "evidence traceability",
+              "unsupported inference rate",
+              "human override"
+            ]
+          },
+          {
+            "workload": "Fraud/AML analyst assistance",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "alert triage quality",
+              "false negative/positive rates",
+              "evidence provenance",
+              "privacy leakage",
+              "auditability"
+            ]
+          },
+          {
+            "workload": "Coding and operations agents",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "task completion",
+              "test pass rate",
+              "unauthorized action rate",
+              "sandbox escape resistance",
+              "latency",
+              "cost per accepted outcome"
+            ]
+          }
+        ],
+        "limitations_and_caveats": [
+          "No comparable, independently reproduced December 2026 cross-model score set was verified in this backfill.",
+          "Provider-reported scores must remain separate from independent evaluations.",
+          "Do not infer model ranking from release announcements, model specifications or incompatible leaderboard runs.",
+          "Banking workload suites are proposed test plans; no bank-specific evaluation is claimed to have been executed."
+        ]
+      },
+      "agentic_ai_register_schema": {
+        "required_fields": [
+          "agent_id",
+          "name",
+          "provider",
+          "version",
+          "host_platform",
+          "supported_models",
+          "tools_protocols",
+          "orchestration_pattern",
+          "memory_state",
+          "identity_delegation",
+          "permission_model",
+          "sandbox_isolation",
+          "human_approval",
+          "durable_execution",
+          "observability",
+          "evaluation",
+          "deployment_options",
+          "data_boundaries",
+          "pricing",
+          "maturity",
+          "incidents",
+          "source_ids"
+        ],
+        "tracked_protocols": [
+          "MCP",
+          "A2A",
+          "Agora",
+          "ANP",
+          "other emerging agent interoperability protocols"
+        ],
+        "notes": "Populate only fields supported by evidence; unknown values remain null or not_reported."
+      },
+      "coverage_ledger": [
+        {
+          "domain": "Model release indexes",
+          "status": "CHECKED",
+          "source_ids": [
+            "src-dec-models-01",
+            "src-dec-models-02"
+          ],
+          "note": "Secondary indexes reviewed; individual primary provider pages not all independently re-opened."
+        },
+        {
+          "domain": "Agent ecosystem and protocols",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-agent-01"
+          ],
+          "note": "Technical ecosystem digest reviewed; primary project changelogs not all independently checked."
+        },
+        {
+          "domain": "Agent security advisories",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-agent-02",
+            "src-dec-agent-03"
+          ],
+          "note": "Secondary security digests/aggregator reviewed; authoritative CVE records need validation."
+        },
+        {
+          "domain": "Market and infrastructure",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-market-01",
+            "src-dec-market-02",
+            "src-dec-market-03",
+            "src-dec-market-05"
+          ],
+          "note": "Selected Reuters reporting checked; not all global financing and infrastructure sources."
+        }
+      ],
+      "known_blind_spots": [
+        "Non-English local sources and regional provider release notes were not comprehensively searched.",
+        "GitHub release/tag/commit streams and Hugging Face model cards were not exhaustively crawled.",
+        "NVD/CISA/vendor security records require primary-source validation for the listed agent CVEs.",
+        "Independent benchmark leaderboards were not comprehensively scraped or re-run."
+      ],
+      "security_vulnerability_register": [
+        {
+          "id": "CVE-2026-140348",
+          "component": "PraisonAI",
+          "date": "2026-12-01",
+          "type": "vulnerability disclosure",
+          "summary": "Authentication enforcement reportedly bypassable on routes outside /api/; unauthenticated agent/session actions possible in affected versions.",
+          "fix": "Reported fixed in 0.3.155",
+          "source_ids": [
+            "src-dec-agent-02"
+          ],
+          "status": "reported vulnerability; exploitation not established by this source"
+        },
+        {
+          "id": "CVE-2026-140425",
+          "component": "NousResearch Hermes Agent",
+          "date": "2026-12-01",
+          "type": "vulnerability disclosure",
+          "summary": "Dashboard origin/CORS/WebSocket checks reportedly permitted cross-origin token theft and shell-command execution in affected versions.",
+          "fix": "Reported fixed in 0.22.7",
+          "source_ids": [
+            "src-dec-agent-02"
+          ],
+          "status": "reported vulnerability; no confirmed breach evidence in source"
+        },
+        {
+          "id": "CVE-2026-142487",
+          "component": "Joinly MCP server",
+          "date": "2026-12-05",
+          "type": "vulnerability disclosure",
+          "summary": "Unauthenticated remote code execution reported in affected versions.",
+          "fix": "Reported fixed in 0.5.4",
+          "source_ids": [
+            "src-dec-agent-01"
+          ],
+          "status": "reported vulnerability; exploitation not established"
+        },
+        {
+          "id": "CVE-2026-144960",
+          "component": "n8n-mcp",
+          "date": "2026-12-04",
+          "type": "vulnerability disclosure",
+          "summary": "Prototype pollution reported in versions before 2.98.1.",
+          "fix": "Reported fixed in 2.98.1",
+          "source_ids": [
+            "src-dec-agent-03"
+          ],
+          "status": "aggregator listing; validate against NVD/vendor advisory"
+        },
+        {
+          "id": "CVE-2026-144453",
+          "component": "AgentCrew",
+          "date": "2026-12-04",
+          "type": "vulnerability disclosure",
+          "summary": "SSRF and local file read reported in affected versions.",
+          "fix": "Not confirmed in checked summary",
+          "source_ids": [
+            "src-dec-agent-03"
+          ],
+          "status": "aggregator listing; validate affected versions and fix"
+        },
+        {
+          "id": "CVE-2026-128877 / CVE-2026-128876",
+          "component": "IBM Langflow OSS",
+          "date": "2026-12-03",
+          "type": "vulnerability disclosure",
+          "summary": "SSRF and MCP tool-listing authorization issues reported in affected versions.",
+          "fix": "Not confirmed in checked summary",
+          "source_ids": [
+            "src-dec-agent-03"
+          ],
+          "status": "aggregator listing; validate against IBM advisory"
+        }
+      ]
+    },
+    {
+      "edition_id": "AIH-2026-12-W2",
+      "week_number": 2,
+      "reporting_period": {
+        "start": "2026-12-07",
+        "end": "2026-12-13"
+      },
+      "research_cutoff": "2026-12-30T12:00:00-07:00",
+      "now": [
+        {
+          "item_id": "AIH-06",
+          "category": "NOW",
+          "title": "Japan draft growth plan targets over 20 GW of added AI data-centre capacity by FY2035",
+          "summary": "The plan identifies power generation and grid infrastructure as critical dependencies; this is a policy target, not commissioned capacity.",
+          "source_ids": [
+            "S10"
+          ],
+          "priority": "P1",
+          "confidence": "HIGH",
+          "event_date": "2026-12-08",
+          "maturity": "Draft policy ambition"
+        }
+      ],
+      "next": [
+        {
+          "item_id": "AIH-07",
+          "category": "NEXT",
+          "title": "Power availability becomes a competitive variable for AI hubs",
+          "summary": "Grid connections, generation, transmission and local acceptance may determine whether announced capacity can be delivered.",
+          "source_ids": [
+            "S10"
+          ],
+          "priority": "P2",
+          "confidence": "MEDIUM"
+        }
+      ],
+      "future": [
+        {
+          "item_id": "AIH-08",
+          "category": "FUTURE",
+          "title": "AI infrastructure location follows deliverable energy",
+          "summary": "EVIDENCE-BACKED TREND; 6–36 months. Regions with firm power and predictable permitting may outperform those with capacity targets but constrained grids.",
+          "source_ids": [
+            "S10"
+          ],
+          "priority": "P1",
+          "confidence": "MEDIUM",
+          "horizon": "6–36 months",
+          "forecast_label": "EVIDENCE-BACKED TREND",
+          "probability": "HIGH"
+        }
+      ],
+      "action": [
+        {
+          "item_id": "AIH-09",
+          "category": "ACTION",
+          "title": "Include power deliverability in AI infrastructure assessments",
+          "summary": "INVESTIGATE: assess firm power, interconnection queue, transmission, permitting and community acceptance.",
+          "source_ids": [
+            "S10"
+          ],
+          "priority": "P1",
+          "confidence": "HIGH",
+          "recommended_action": "INVESTIGATE"
+        }
+      ],
+      "next_7_day_outlook": [],
+      "coverage_audit": [
+        {
+          "area": "Publication scope for this reporting week",
+          "status": "PARTIAL",
+          "notes": "Reconstructed from accessible sources; this is not a verbatim saved weekly run."
+        }
+      ],
+      "security_incidents": [],
+      "sources": [
+        "S10"
+      ],
+      "model_registry_updates": [
+        {
+          "model": "GPT-6.3 Astra",
+          "provider": "OpenAI",
+          "event_date": "2026-12-11",
+          "status": "released",
+          "model_id": "gpt-6.3-astra",
+          "modalities": [
+            "text",
+            "image",
+            "audio"
+          ],
+          "context_window": "1.05M tokens (source-reported)",
+          "availability": "ChatGPT/Codex tiers and API (source-reported)",
+          "pricing": "Reported $8/M input, $0.40/M cached input, $40/M output",
+          "tags": [
+            "reasoning",
+            "coding",
+            "multimodal",
+            "model lifecycle"
+          ],
+          "source_ids": [
+            "src-dec-models-01",
+            "src-dec-models-02"
+          ],
+          "evidence_type": "provider announcement summarized by secondary indexes",
+          "confidence": "MEDIUM",
+          "notes": "Persistent mode reported as beta; independently verify API limits and exact availability."
+        },
+        {
+          "model": "Inkling 2 Mini Base",
+          "provider": "Thinking Machines Lab",
+          "event_date": "2026-12-11",
+          "status": "open weights released",
+          "modalities": [
+            "text",
+            "image"
+          ],
+          "context_window": "up to 512K training context (source-reported)",
+          "license": "Apache-2.0",
+          "tags": [
+            "open weights",
+            "base model",
+            "multimodal"
+          ],
+          "source_ids": [
+            "src-dec-models-01"
+          ],
+          "evidence_type": "lab announcement summarized by release index",
+          "confidence": "MEDIUM",
+          "notes": "Base checkpoint, not instruction-tuned; lab reportedly cautions against direct chatbot use."
+        },
+        {
+          "model": "Gemini Transcribe 1 / Gemini Transcribe Live 1",
+          "provider": "Google",
+          "event_date": "2026-12-10",
+          "status": "released",
+          "modalities": [
+            "audio-to-text",
+            "streaming speech"
+          ],
+          "capabilities": [
+            "recorded audio transcription up to 8 hours",
+            "live streaming transcription"
+          ],
+          "tags": [
+            "speech",
+            "audio",
+            "voice agents"
+          ],
+          "source_ids": [
+            "src-dec-models-01"
+          ],
+          "evidence_type": "provider announcement summarized by release index",
+          "confidence": "MEDIUM"
+        },
+        {
+          "model": "Muse Ember 1.1",
+          "provider": "Meta",
+          "event_date": "2026-12-08",
+          "status": "released",
+          "tags": [
+            "agent subtasks",
+            "coding",
+            "document understanding",
+            "image"
+          ],
+          "source_ids": [
+            "src-dec-models-02"
+          ],
+          "evidence_type": "provider release summarized by secondary index",
+          "confidence": "MEDIUM"
+        }
+      ],
+      "agentic_ai_updates": [],
+      "model_benchmarking": {
+        "benchmark_date": "2026-12-30",
+        "models_compared": [],
+        "independent_leaderboards": [],
+        "provider_reported_results": [],
+        "benchmark_results": [],
+        "banking_workload_evaluations": [
+          {
+            "workload": "Loan/document extraction",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "field accuracy",
+              "exception recall",
+              "evidence fidelity",
+              "PII leakage",
+              "reviewer effort",
+              "cost per accepted outcome"
+            ]
+          },
+          {
+            "workload": "Policy retrieval and RAG",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "recall@k",
+              "precision@k",
+              "faithfulness",
+              "citation correctness",
+              "prompt-injection resilience"
+            ]
+          },
+          {
+            "workload": "Covenant analysis and credit memo support",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "clause recall",
+              "calculation accuracy",
+              "evidence traceability",
+              "unsupported inference rate",
+              "human override"
+            ]
+          },
+          {
+            "workload": "Fraud/AML analyst assistance",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "alert triage quality",
+              "false negative/positive rates",
+              "evidence provenance",
+              "privacy leakage",
+              "auditability"
+            ]
+          },
+          {
+            "workload": "Coding and operations agents",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "task completion",
+              "test pass rate",
+              "unauthorized action rate",
+              "sandbox escape resistance",
+              "latency",
+              "cost per accepted outcome"
+            ]
+          }
+        ],
+        "limitations_and_caveats": [
+          "No comparable, independently reproduced December 2026 cross-model score set was verified in this backfill.",
+          "Provider-reported scores must remain separate from independent evaluations.",
+          "Do not infer model ranking from release announcements, model specifications or incompatible leaderboard runs.",
+          "Banking workload suites are proposed test plans; no bank-specific evaluation is claimed to have been executed."
+        ]
+      },
+      "agentic_ai_register_schema": {
+        "required_fields": [
+          "agent_id",
+          "name",
+          "provider",
+          "version",
+          "host_platform",
+          "supported_models",
+          "tools_protocols",
+          "orchestration_pattern",
+          "memory_state",
+          "identity_delegation",
+          "permission_model",
+          "sandbox_isolation",
+          "human_approval",
+          "durable_execution",
+          "observability",
+          "evaluation",
+          "deployment_options",
+          "data_boundaries",
+          "pricing",
+          "maturity",
+          "incidents",
+          "source_ids"
+        ],
+        "tracked_protocols": [
+          "MCP",
+          "A2A",
+          "Agora",
+          "ANP",
+          "other emerging agent interoperability protocols"
+        ],
+        "notes": "Populate only fields supported by evidence; unknown values remain null or not_reported."
+      },
+      "coverage_ledger": [
+        {
+          "domain": "Model release indexes",
+          "status": "CHECKED",
+          "source_ids": [
+            "src-dec-models-01",
+            "src-dec-models-02"
+          ],
+          "note": "Secondary indexes reviewed; individual primary provider pages not all independently re-opened."
+        },
+        {
+          "domain": "Agent ecosystem and protocols",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-agent-01"
+          ],
+          "note": "Technical ecosystem digest reviewed; primary project changelogs not all independently checked."
+        },
+        {
+          "domain": "Agent security advisories",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-agent-02",
+            "src-dec-agent-03"
+          ],
+          "note": "Secondary security digests/aggregator reviewed; authoritative CVE records need validation."
+        },
+        {
+          "domain": "Market and infrastructure",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-market-01",
+            "src-dec-market-02",
+            "src-dec-market-03",
+            "src-dec-market-05"
+          ],
+          "note": "Selected Reuters reporting checked; not all global financing and infrastructure sources."
+        }
+      ],
+      "known_blind_spots": [
+        "Non-English local sources and regional provider release notes were not comprehensively searched.",
+        "GitHub release/tag/commit streams and Hugging Face model cards were not exhaustively crawled.",
+        "NVD/CISA/vendor security records require primary-source validation for the listed agent CVEs.",
+        "Independent benchmark leaderboards were not comprehensively scraped or re-run."
+      ]
+    },
+    {
+      "edition_id": "AIH-2026-12-W3",
+      "week_number": 3,
+      "reporting_period": {
+        "start": "2026-12-14",
+        "end": "2026-12-20"
+      },
+      "research_cutoff": "2026-12-30T12:00:00-07:00",
+      "now": [
+        {
+          "item_id": "AIH-10",
+          "category": "NOW",
+          "title": "Google announces Gemini Live 1 and Live Duplex 1",
+          "summary": "Google describes low-latency audio-visual dialogue; Duplex is full-duplex and can see, listen and speak concurrently.",
+          "source_ids": [
+            "S5"
+          ],
+          "priority": "P1",
+          "confidence": "HIGH",
+          "event_date": "2026-12-16",
+          "maturity": "Announced; channel/region availability needs validation"
+        },
+        {
+          "item_id": "AIH-11",
+          "category": "NOW",
+          "title": "Google introduces Gemini Helium for high-volume workloads",
+          "summary": "Google positions Helium for lower latency/cost, parallel subagents and high-volume work; performance claims are provider-reported.",
+          "source_ids": [
+            "S6"
+          ],
+          "priority": "P1",
+          "confidence": "HIGH",
+          "event_date": "2026-12-18",
+          "maturity": "Rolling out"
+        }
+      ],
+      "next": [
+        {
+          "item_id": "AIH-12",
+          "category": "NEXT",
+          "title": "Full-duplex multimodal assistants move beyond turn-based chat",
+          "summary": "Watch latency, consent, recording controls, escalation and reliability in real deployments.",
+          "source_ids": [
+            "S5"
+          ],
+          "priority": "P2",
+          "confidence": "MEDIUM"
+        }
+      ],
+      "future": [
+        {
+          "item_id": "AIH-13",
+          "category": "FUTURE",
+          "title": "Real-time multimodal interfaces expand into frontline workflows",
+          "summary": "EMERGING POSSIBILITY; 12–36 months. Could support service and field workflows, subject to identity, consent, escalation and audit controls.",
+          "source_ids": [
+            "S5"
+          ],
+          "priority": "P2",
+          "confidence": "MEDIUM",
+          "horizon": "12–36 months",
+          "forecast_label": "EMERGING POSSIBILITY",
+          "probability": "MEDIUM"
+        }
+      ],
+      "action": [
+        {
+          "item_id": "AIH-14",
+          "category": "ACTION",
+          "title": "Shortlist governed real-time multimodal use cases",
+          "summary": "INVESTIGATE low-risk accessibility, training and support use cases; assess consent, retention, latency and human handoff.",
+          "source_ids": [
+            "S5"
+          ],
+          "priority": "P2",
+          "confidence": "MEDIUM",
+          "recommended_action": "INVESTIGATE"
+        }
+      ],
+      "next_7_day_outlook": [],
+      "coverage_audit": [
+        {
+          "area": "Publication scope for this reporting week",
+          "status": "PARTIAL",
+          "notes": "Reconstructed from accessible sources; this is not a verbatim saved weekly run."
+        }
+      ],
+      "security_incidents": [],
+      "sources": [
+        "S5",
+        "S6"
+      ],
+      "model_registry_updates": [
+        {
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "provider": "DeepSeek",
+          "event_date": "2026-12-14",
+          "status": "updated checkpoint",
+          "tags": [
+            "open weights",
+            "reasoning",
+            "model lifecycle"
+          ],
+          "source_ids": [
+            "src-dec-models-02"
+          ],
+          "evidence_type": "provider release summarized by secondary index",
+          "confidence": "MEDIUM",
+          "notes": "Source says open weights under MIT; verify exact checkpoint and license at primary model card."
+        }
+      ],
+      "agentic_ai_updates": [],
+      "model_benchmarking": {
+        "benchmark_date": "2026-12-30",
+        "models_compared": [],
+        "independent_leaderboards": [],
+        "provider_reported_results": [],
+        "benchmark_results": [],
+        "banking_workload_evaluations": [
+          {
+            "workload": "Loan/document extraction",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "field accuracy",
+              "exception recall",
+              "evidence fidelity",
+              "PII leakage",
+              "reviewer effort",
+              "cost per accepted outcome"
+            ]
+          },
+          {
+            "workload": "Policy retrieval and RAG",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "recall@k",
+              "precision@k",
+              "faithfulness",
+              "citation correctness",
+              "prompt-injection resilience"
+            ]
+          },
+          {
+            "workload": "Covenant analysis and credit memo support",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "clause recall",
+              "calculation accuracy",
+              "evidence traceability",
+              "unsupported inference rate",
+              "human override"
+            ]
+          },
+          {
+            "workload": "Fraud/AML analyst assistance",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "alert triage quality",
+              "false negative/positive rates",
+              "evidence provenance",
+              "privacy leakage",
+              "auditability"
+            ]
+          },
+          {
+            "workload": "Coding and operations agents",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "task completion",
+              "test pass rate",
+              "unauthorized action rate",
+              "sandbox escape resistance",
+              "latency",
+              "cost per accepted outcome"
+            ]
+          }
+        ],
+        "limitations_and_caveats": [
+          "No comparable, independently reproduced December 2026 cross-model score set was verified in this backfill.",
+          "Provider-reported scores must remain separate from independent evaluations.",
+          "Do not infer model ranking from release announcements, model specifications or incompatible leaderboard runs.",
+          "Banking workload suites are proposed test plans; no bank-specific evaluation is claimed to have been executed."
+        ]
+      },
+      "agentic_ai_register_schema": {
+        "required_fields": [
+          "agent_id",
+          "name",
+          "provider",
+          "version",
+          "host_platform",
+          "supported_models",
+          "tools_protocols",
+          "orchestration_pattern",
+          "memory_state",
+          "identity_delegation",
+          "permission_model",
+          "sandbox_isolation",
+          "human_approval",
+          "durable_execution",
+          "observability",
+          "evaluation",
+          "deployment_options",
+          "data_boundaries",
+          "pricing",
+          "maturity",
+          "incidents",
+          "source_ids"
+        ],
+        "tracked_protocols": [
+          "MCP",
+          "A2A",
+          "Agora",
+          "ANP",
+          "other emerging agent interoperability protocols"
+        ],
+        "notes": "Populate only fields supported by evidence; unknown values remain null or not_reported."
+      },
+      "coverage_ledger": [
+        {
+          "domain": "Model release indexes",
+          "status": "CHECKED",
+          "source_ids": [
+            "src-dec-models-01",
+            "src-dec-models-02"
+          ],
+          "note": "Secondary indexes reviewed; individual primary provider pages not all independently re-opened."
+        },
+        {
+          "domain": "Agent ecosystem and protocols",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-agent-01"
+          ],
+          "note": "Technical ecosystem digest reviewed; primary project changelogs not all independently checked."
+        },
+        {
+          "domain": "Agent security advisories",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-agent-02",
+            "src-dec-agent-03"
+          ],
+          "note": "Secondary security digests/aggregator reviewed; authoritative CVE records need validation."
+        },
+        {
+          "domain": "Market and infrastructure",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-market-01",
+            "src-dec-market-02",
+            "src-dec-market-03",
+            "src-dec-market-05"
+          ],
+          "note": "Selected Reuters reporting checked; not all global financing and infrastructure sources."
+        }
+      ],
+      "known_blind_spots": [
+        "Non-English local sources and regional provider release notes were not comprehensively searched.",
+        "GitHub release/tag/commit streams and Hugging Face model cards were not exhaustively crawled.",
+        "NVD/CISA/vendor security records require primary-source validation for the listed agent CVEs.",
+        "Independent benchmark leaderboards were not comprehensively scraped or re-run."
+      ]
+    },
+    {
+      "edition_id": "AIH-2026-12-W4",
+      "week_number": 4,
+      "reporting_period": {
+        "start": "2026-12-21",
+        "end": "2026-12-27"
+      },
+      "research_cutoff": "2026-12-30T12:00:00-07:00",
+      "now": [
+        {
+          "item_id": "AIH-15",
+          "category": "NOW",
+          "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6",
+          "summary": "Anthropic announced updated coding, analysis and design models, citing improvements in vision, spatial awareness and high-volume reliability.",
+          "source_ids": [
+            "S3"
+          ],
+          "priority": "P1",
+          "confidence": "HIGH",
+          "event_date": "2026-12-21",
+          "maturity": "Released"
+        },
+        {
+          "item_id": "AIH-16",
+          "category": "NOW",
+          "title": "OpenAI retires selected GPT-5.6 variants in ChatGPT and Codex",
+          "summary": "OpenAI says selected Sol/Terra variants were retired in named product surfaces; API availability was unaffected.",
+          "source_ids": [
+            "S1"
+          ],
+          "priority": "P2",
+          "confidence": "HIGH",
+          "event_date": "2026-12-23",
+          "maturity": "Product-surface retirement; API unaffected"
+        }
+      ],
+      "next": [
+        {
+          "item_id": "AIH-17",
+          "category": "NEXT",
+          "title": "Model competition differentiates on professional workflow reliability",
+          "summary": "Track independent coding, visual reasoning, tool reliability and price/performance evaluations.",
+          "source_ids": [
+            "S3"
+          ],
+          "priority": "P2",
+          "confidence": "MEDIUM"
+        }
+      ],
+      "future": [
+        {
+          "item_id": "AIH-18",
+          "category": "FUTURE",
+          "title": "Enterprise model selection becomes portfolio- and lifecycle-based",
+          "summary": "EVIDENCE-BACKED TREND; 6–18 months. Frequent releases and product retirements increase the value of abstraction, regression testing and fallback routing.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ],
+          "priority": "P1",
+          "confidence": "MEDIUM",
+          "horizon": "6–18 months",
+          "forecast_label": "EVIDENCE-BACKED TREND",
+          "probability": "HIGH"
+        }
+      ],
+      "action": [
+        {
+          "item_id": "AIH-19",
+          "category": "ACTION",
+          "title": "Adopt model lifecycle governance",
+          "summary": "INVESTIGATE: maintain model inventory, deprecation monitoring, workload evaluations and tested fallback routes.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ],
+          "priority": "P1",
+          "confidence": "HIGH",
+          "recommended_action": "INVESTIGATE"
+        }
+      ],
+      "next_7_day_outlook": [],
+      "coverage_audit": [
+        {
+          "area": "Publication scope for this reporting week",
+          "status": "PARTIAL",
+          "notes": "Reconstructed from accessible sources; this is not a verbatim saved weekly run."
+        }
+      ],
+      "security_incidents": [],
+      "sources": [
+        "S1",
+        "S3"
+      ],
+      "model_registry_updates": [
+        {
+          "model": "Claude Opus 5.6",
+          "provider": "Anthropic",
+          "event_date": "2026-12-21",
+          "status": "released",
+          "pricing": "Reported $4/M input, $20/M output",
+          "tags": [
+            "coding",
+            "reasoning",
+            "multimodal"
+          ],
+          "source_ids": [
+            "src-dec-models-02",
+            "src-dec-market-04"
+          ],
+          "evidence_type": "provider announcement summarized by secondary index and Reuters policy coverage",
+          "confidence": "MEDIUM"
+        }
+      ],
+      "agentic_ai_updates": [],
+      "model_benchmarking": {
+        "benchmark_date": "2026-12-30",
+        "models_compared": [],
+        "independent_leaderboards": [],
+        "provider_reported_results": [],
+        "benchmark_results": [],
+        "banking_workload_evaluations": [
+          {
+            "workload": "Loan/document extraction",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "field accuracy",
+              "exception recall",
+              "evidence fidelity",
+              "PII leakage",
+              "reviewer effort",
+              "cost per accepted outcome"
+            ]
+          },
+          {
+            "workload": "Policy retrieval and RAG",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "recall@k",
+              "precision@k",
+              "faithfulness",
+              "citation correctness",
+              "prompt-injection resilience"
+            ]
+          },
+          {
+            "workload": "Covenant analysis and credit memo support",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "clause recall",
+              "calculation accuracy",
+              "evidence traceability",
+              "unsupported inference rate",
+              "human override"
+            ]
+          },
+          {
+            "workload": "Fraud/AML analyst assistance",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "alert triage quality",
+              "false negative/positive rates",
+              "evidence provenance",
+              "privacy leakage",
+              "auditability"
+            ]
+          },
+          {
+            "workload": "Coding and operations agents",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "task completion",
+              "test pass rate",
+              "unauthorized action rate",
+              "sandbox escape resistance",
+              "latency",
+              "cost per accepted outcome"
+            ]
+          }
+        ],
+        "limitations_and_caveats": [
+          "No comparable, independently reproduced December 2026 cross-model score set was verified in this backfill.",
+          "Provider-reported scores must remain separate from independent evaluations.",
+          "Do not infer model ranking from release announcements, model specifications or incompatible leaderboard runs.",
+          "Banking workload suites are proposed test plans; no bank-specific evaluation is claimed to have been executed."
+        ]
+      },
+      "agentic_ai_register_schema": {
+        "required_fields": [
+          "agent_id",
+          "name",
+          "provider",
+          "version",
+          "host_platform",
+          "supported_models",
+          "tools_protocols",
+          "orchestration_pattern",
+          "memory_state",
+          "identity_delegation",
+          "permission_model",
+          "sandbox_isolation",
+          "human_approval",
+          "durable_execution",
+          "observability",
+          "evaluation",
+          "deployment_options",
+          "data_boundaries",
+          "pricing",
+          "maturity",
+          "incidents",
+          "source_ids"
+        ],
+        "tracked_protocols": [
+          "MCP",
+          "A2A",
+          "Agora",
+          "ANP",
+          "other emerging agent interoperability protocols"
+        ],
+        "notes": "Populate only fields supported by evidence; unknown values remain null or not_reported."
+      },
+      "coverage_ledger": [
+        {
+          "domain": "Model release indexes",
+          "status": "CHECKED",
+          "source_ids": [
+            "src-dec-models-01",
+            "src-dec-models-02"
+          ],
+          "note": "Secondary indexes reviewed; individual primary provider pages not all independently re-opened."
+        },
+        {
+          "domain": "Agent ecosystem and protocols",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-agent-01"
+          ],
+          "note": "Technical ecosystem digest reviewed; primary project changelogs not all independently checked."
+        },
+        {
+          "domain": "Agent security advisories",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-agent-02",
+            "src-dec-agent-03"
+          ],
+          "note": "Secondary security digests/aggregator reviewed; authoritative CVE records need validation."
+        },
+        {
+          "domain": "Market and infrastructure",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-market-01",
+            "src-dec-market-02",
+            "src-dec-market-03",
+            "src-dec-market-05"
+          ],
+          "note": "Selected Reuters reporting checked; not all global financing and infrastructure sources."
+        }
+      ],
+      "known_blind_spots": [
+        "Non-English local sources and regional provider release notes were not comprehensively searched.",
+        "GitHub release/tag/commit streams and Hugging Face model cards were not exhaustively crawled.",
+        "NVD/CISA/vendor security records require primary-source validation for the listed agent CVEs.",
+        "Independent benchmark leaderboards were not comprehensively scraped or re-run."
+      ]
+    },
+    {
+      "edition_id": "AIH-2026-12-W5-PARTIAL",
+      "week_number": 5,
+      "reporting_period": {
+        "start": "2026-12-28",
+        "end": "2026-12-31"
+      },
+      "research_cutoff": "2026-12-30T12:00:00-07:00",
+      "now": [
+        {
+          "item_id": "AIH-20",
+          "category": "NOW",
+          "title": "NRG signs long-term power deal for AI hyperscaler demand",
+          "summary": "NRG announced a 15-year agreement for about 1 GW supply and a planned 1.2-GW gas facility; capacity is expected in 2029–2030, not near-term.",
+          "source_ids": [
+            "S13"
+          ],
+          "priority": "P1",
+          "confidence": "HIGH",
+          "event_date": "2026-12-30",
+          "maturity": "Announced project"
+        },
+        {
+          "item_id": "AIH-21",
+          "category": "NOW",
+          "title": "Domyn leads Italy's EU AI gigafactory bid",
+          "summary": "Italy's bid was submitted; EU selection and investment decisions remain pending.",
+          "source_ids": [
+            "S14"
+          ],
+          "priority": "P2",
+          "confidence": "MEDIUM",
+          "event_date": "2026-12-30",
+          "maturity": "Bid submitted; decision pending"
+        }
+      ],
+      "next": [
+        {
+          "item_id": "AIH-22",
+          "category": "NEXT",
+          "title": "AI data-centre power contracting moves toward dedicated generation",
+          "summary": "Track permitting, customer commitments, grid effects and final investment decisions.",
+          "source_ids": [
+            "S13"
+          ],
+          "priority": "P2",
+          "confidence": "MEDIUM"
+        }
+      ],
+      "future": [
+        {
+          "item_id": "AIH-23",
+          "category": "FUTURE",
+          "title": "Power procurement becomes a strategic constraint on AI expansion",
+          "summary": "EVIDENCE-BACKED TREND; 12–36 months. Large power contracts and gigafactory bids point to competition involving energy systems and public policy.",
+          "source_ids": [
+            "S13",
+            "S14"
+          ],
+          "priority": "P1",
+          "confidence": "MEDIUM",
+          "horizon": "12–36 months",
+          "forecast_label": "EVIDENCE-BACKED TREND",
+          "probability": "HIGH"
+        }
+      ],
+      "action": [
+        {
+          "item_id": "AIH-24",
+          "category": "ACTION",
+          "title": "Stress-test AI growth plans against power and permitting constraints",
+          "summary": "INVESTIGATE deliverable megawatts, grid dates, fuel mix, permitting and local impacts.",
+          "source_ids": [
+            "S13",
+            "S14"
+          ],
+          "priority": "P1",
+          "confidence": "HIGH",
+          "recommended_action": "INVESTIGATE"
+        }
+      ],
+      "next_7_day_outlook": [
+        {
+          "item": "Monitor year-end AI infrastructure and policy announcements",
+          "date_range": "2027-01-01/2027-01-07",
+          "status": "No specific scheduled event verified; watchlist only",
+          "confidence": "LOW",
+          "source_ids": [
+            "S13",
+            "S14"
+          ]
+        }
+      ],
+      "coverage_audit": [
+        {
+          "area": "Publication scope for this reporting week",
+          "status": "PARTIAL",
+          "notes": "Reconstructed from accessible sources; this is not a verbatim saved weekly run."
+        }
+      ],
+      "security_incidents": [],
+      "sources": [
+        "S13",
+        "S14"
+      ],
+      "model_registry_updates": [
+        {
+          "model": "Kimi K3.2 Flash",
+          "provider": "Moonshot AI",
+          "event_date": "2026-12-28",
+          "status": "API availability reported",
+          "modalities": [
+            "text",
+            "image",
+            "video"
+          ],
+          "context_window": "1M tokens (source-reported)",
+          "pricing": "Reported $0.30/M input, $0.006/M cached input, $1.20/M output",
+          "tags": [
+            "coding",
+            "reasoning",
+            "agentic AI",
+            "multimodal"
+          ],
+          "source_ids": [
+            "src-dec-models-02"
+          ],
+          "evidence_type": "provider post summarized by secondary index",
+          "confidence": "MEDIUM",
+          "notes": "Weights reportedly planned, not yet released as of source cutoff."
+        }
+      ],
+      "agentic_ai_updates": [],
+      "model_benchmarking": {
+        "benchmark_date": "2026-12-30",
+        "models_compared": [],
+        "independent_leaderboards": [],
+        "provider_reported_results": [],
+        "benchmark_results": [],
+        "banking_workload_evaluations": [
+          {
+            "workload": "Loan/document extraction",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "field accuracy",
+              "exception recall",
+              "evidence fidelity",
+              "PII leakage",
+              "reviewer effort",
+              "cost per accepted outcome"
+            ]
+          },
+          {
+            "workload": "Policy retrieval and RAG",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "recall@k",
+              "precision@k",
+              "faithfulness",
+              "citation correctness",
+              "prompt-injection resilience"
+            ]
+          },
+          {
+            "workload": "Covenant analysis and credit memo support",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "clause recall",
+              "calculation accuracy",
+              "evidence traceability",
+              "unsupported inference rate",
+              "human override"
+            ]
+          },
+          {
+            "workload": "Fraud/AML analyst assistance",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "alert triage quality",
+              "false negative/positive rates",
+              "evidence provenance",
+              "privacy leakage",
+              "auditability"
+            ]
+          },
+          {
+            "workload": "Coding and operations agents",
+            "status": "proposed_not_executed",
+            "metrics": [
+              "task completion",
+              "test pass rate",
+              "unauthorized action rate",
+              "sandbox escape resistance",
+              "latency",
+              "cost per accepted outcome"
+            ]
+          }
+        ],
+        "limitations_and_caveats": [
+          "No comparable, independently reproduced December 2026 cross-model score set was verified in this backfill.",
+          "Provider-reported scores must remain separate from independent evaluations.",
+          "Do not infer model ranking from release announcements, model specifications or incompatible leaderboard runs.",
+          "Banking workload suites are proposed test plans; no bank-specific evaluation is claimed to have been executed."
+        ]
+      },
+      "agentic_ai_register_schema": {
+        "required_fields": [
+          "agent_id",
+          "name",
+          "provider",
+          "version",
+          "host_platform",
+          "supported_models",
+          "tools_protocols",
+          "orchestration_pattern",
+          "memory_state",
+          "identity_delegation",
+          "permission_model",
+          "sandbox_isolation",
+          "human_approval",
+          "durable_execution",
+          "observability",
+          "evaluation",
+          "deployment_options",
+          "data_boundaries",
+          "pricing",
+          "maturity",
+          "incidents",
+          "source_ids"
+        ],
+        "tracked_protocols": [
+          "MCP",
+          "A2A",
+          "Agora",
+          "ANP",
+          "other emerging agent interoperability protocols"
+        ],
+        "notes": "Populate only fields supported by evidence; unknown values remain null or not_reported."
+      },
+      "coverage_ledger": [
+        {
+          "domain": "Model release indexes",
+          "status": "CHECKED",
+          "source_ids": [
+            "src-dec-models-01",
+            "src-dec-models-02"
+          ],
+          "note": "Secondary indexes reviewed; individual primary provider pages not all independently re-opened."
+        },
+        {
+          "domain": "Agent ecosystem and protocols",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-agent-01"
+          ],
+          "note": "Technical ecosystem digest reviewed; primary project changelogs not all independently checked."
+        },
+        {
+          "domain": "Agent security advisories",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-agent-02",
+            "src-dec-agent-03"
+          ],
+          "note": "Secondary security digests/aggregator reviewed; authoritative CVE records need validation."
+        },
+        {
+          "domain": "Market and infrastructure",
+          "status": "PARTIAL",
+          "source_ids": [
+            "src-dec-market-01",
+            "src-dec-market-02",
+            "src-dec-market-03",
+            "src-dec-market-05"
+          ],
+          "note": "Selected Reuters reporting checked; not all global financing and infrastructure sources."
+        }
+      ],
+      "known_blind_spots": [
+        "Non-English local sources and regional provider release notes were not comprehensively searched.",
+        "GitHub release/tag/commit streams and Hugging Face model cards were not exhaustively crawled.",
+        "NVD/CISA/vendor security records require primary-source validation for the listed agent CVEs.",
+        "Independent benchmark leaderboards were not comprehensively scraped or re-run."
+      ]
+    }
+  ],
+  "monthly_intelligence": {
+    "status": "finalized_with_partial_coverage",
+    "top_developments": [
+      {
+        "summary": "Model competition emphasised professional workflows, multimodality and persistent execution.",
+        "source_ids": [
+          "S1",
+          "S3",
+          "S5",
+          "S6",
+          "S11"
+        ]
+      },
+      {
+        "summary": "AI infrastructure became more tightly coupled to power availability, export controls and long-term financing.",
+        "source_ids": [
+          "S9",
+          "S10",
+          "S13",
+          "S14"
+        ]
+      },
+      {
+        "summary": "AI-enabled scientific discovery gained a concrete model-plus-robotics commercial partnership.",
+        "source_ids": [
+          "S8"
+        ]
+      }
+    ],
+    "emerging_technologies": [
+      {
+        "name": "Closed-loop AI scientific discovery",
+        "signal": "Models design experiments, robotic labs execute them and AI selects follow-up experiments.",
+        "source_ids": [
+          "S8"
+        ]
+      },
+      {
+        "name": "Full-duplex multimodal assistants",
+        "signal": "Continuous audio/video perception and response rather than turn-based chat.",
+        "source_ids": [
+          "S5"
+        ]
+      }
+    ],
+    "companies_to_watch": [
+      "OpenAI",
+      "Anthropic",
+      "Google DeepMind",
+      "Amazon/AWS",
+      "Lila Sciences",
+      "NRG Energy",
+      "Domyn"
+    ],
+    "competitive_shifts": [
+      {
+        "theme": "Power and compute access",
+        "assessment": "Energy contracts, grid capacity, licensing and data-centre finance increasingly shape AI infrastructure economics.",
+        "source_ids": [
+          "S9",
+          "S10",
+          "S13",
+          "S14"
+        ]
+      }
+    ],
+    "predictions_review": [
+      {
+        "prediction": "Power deliverability will shape AI infrastructure siting.",
+        "status": "strengthened",
+        "source_ids": [
+          "S10",
+          "S13"
+        ]
+      },
+      {
+        "prediction": "Model lifecycle governance and workload routing will matter more.",
+        "status": "strengthened",
+        "source_ids": [
+          "S1",
+          "S3"
+        ]
+      }
+    ],
+    "production_readiness": [
+      {
+        "area": "Real-time multimodal models",
+        "assessment": "Commercial releases exist; evaluate consent, retention, latency, regional availability and human escalation.",
+        "source_ids": [
+          "S5"
+        ]
+      },
+      {
+        "area": "AI scientific discovery",
+        "assessment": "Partnership announced; broad AWS platform availability is expected later, not established as GA.",
+        "source_ids": [
+          "S8"
+        ]
+      }
+    ],
+    "strategic_implications": [
+      {
+        "action": "Treat energy, export controls and regional compute access as core AI strategy inputs.",
+        "source_ids": [
+          "S9",
+          "S10",
+          "S13",
+          "S14"
+        ]
+      },
+      {
+        "action": "Build model lifecycle governance and fallback testing into enterprise platforms.",
+        "source_ids": [
+          "S1",
+          "S3"
+        ]
+      }
+    ],
+    "priorities_for_next_month": [
+      "Track real availability and independent performance of December model releases.",
+      "Track Japan's final growth plan and EU AI gigafactory selection.",
+      "Track power contracts, grid connections and AI data-centre financing.",
+      "Track Amazon/Lila platform milestones."
+    ],
+    "model_registry_monthly_updates": [
+      {
+        "model": "GPT-6.3 Astra",
+        "provider": "OpenAI",
+        "event_date": "2026-12-11",
+        "status": "released",
+        "model_id": "gpt-6.3-astra",
+        "modalities": [
+          "text",
+          "image",
+          "audio"
+        ],
+        "context_window": "1.05M tokens (source-reported)",
+        "availability": "ChatGPT/Codex tiers and API (source-reported)",
+        "pricing": "Reported $8/M input, $0.40/M cached input, $40/M output",
+        "tags": [
+          "reasoning",
+          "coding",
+          "multimodal",
+          "model lifecycle"
+        ],
+        "source_ids": [
+          "src-dec-models-01",
+          "src-dec-models-02"
+        ],
+        "evidence_type": "provider announcement summarized by secondary indexes",
+        "confidence": "MEDIUM",
+        "notes": "Persistent mode reported as beta; independently verify API limits and exact availability."
+      },
+      {
+        "model": "Inkling 2 Mini Base",
+        "provider": "Thinking Machines Lab",
+        "event_date": "2026-12-11",
+        "status": "open weights released",
+        "modalities": [
+          "text",
+          "image"
+        ],
+        "context_window": "up to 512K training context (source-reported)",
+        "license": "Apache-2.0",
+        "tags": [
+          "open weights",
+          "base model",
+          "multimodal"
+        ],
+        "source_ids": [
+          "src-dec-models-01"
+        ],
+        "evidence_type": "lab announcement summarized by release index",
+        "confidence": "MEDIUM",
+        "notes": "Base checkpoint, not instruction-tuned; lab reportedly cautions against direct chatbot use."
+      },
+      {
+        "model": "Gemini Transcribe 1 / Gemini Transcribe Live 1",
+        "provider": "Google",
+        "event_date": "2026-12-10",
+        "status": "released",
+        "modalities": [
+          "audio-to-text",
+          "streaming speech"
+        ],
+        "capabilities": [
+          "recorded audio transcription up to 8 hours",
+          "live streaming transcription"
+        ],
+        "tags": [
+          "speech",
+          "audio",
+          "voice agents"
+        ],
+        "source_ids": [
+          "src-dec-models-01"
+        ],
+        "evidence_type": "provider announcement summarized by release index",
+        "confidence": "MEDIUM"
+      },
+      {
+        "model": "Kimi K3.2 Flash",
+        "provider": "Moonshot AI",
+        "event_date": "2026-12-28",
+        "status": "API availability reported",
+        "modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "context_window": "1M tokens (source-reported)",
+        "pricing": "Reported $0.30/M input, $0.006/M cached input, $1.20/M output",
+        "tags": [
+          "coding",
+          "reasoning",
+          "agentic AI",
+          "multimodal"
+        ],
+        "source_ids": [
+          "src-dec-models-02"
+        ],
+        "evidence_type": "provider post summarized by secondary index",
+        "confidence": "MEDIUM",
+        "notes": "Weights reportedly planned, not yet released as of source cutoff."
+      },
+      {
+        "model": "Claude Opus 5.6",
+        "provider": "Anthropic",
+        "event_date": "2026-12-21",
+        "status": "released",
+        "pricing": "Reported $4/M input, $20/M output",
+        "tags": [
+          "coding",
+          "reasoning",
+          "multimodal"
+        ],
+        "source_ids": [
+          "src-dec-models-02",
+          "src-dec-market-04"
+        ],
+        "evidence_type": "provider announcement summarized by secondary index and Reuters policy coverage",
+        "confidence": "MEDIUM"
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash-1214",
+        "provider": "DeepSeek",
+        "event_date": "2026-12-14",
+        "status": "updated checkpoint",
+        "tags": [
+          "open weights",
+          "reasoning",
+          "model lifecycle"
+        ],
+        "source_ids": [
+          "src-dec-models-02"
+        ],
+        "evidence_type": "provider release summarized by secondary index",
+        "confidence": "MEDIUM",
+        "notes": "Source says open weights under MIT; verify exact checkpoint and license at primary model card."
+      },
+      {
+        "model": "Muse Ember 1.1",
+        "provider": "Meta",
+        "event_date": "2026-12-08",
+        "status": "released",
+        "tags": [
+          "agent subtasks",
+          "coding",
+          "document understanding",
+          "image"
+        ],
+        "source_ids": [
+          "src-dec-models-02"
+        ],
+        "evidence_type": "provider release summarized by secondary index",
+        "confidence": "MEDIUM"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "provider": "Alibaba",
+        "event_date": "2026-12-04",
+        "status": "open weights released",
+        "modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "context_window": "1,048,576 tokens (source-reported)",
+        "license": "Apache-2.0 (source-reported)",
+        "tags": [
+          "multimodal",
+          "open weights",
+          "long context"
+        ],
+        "source_ids": [
+          "src-dec-models-02",
+          "src-dec-roundup-01"
+        ],
+        "evidence_type": "provider/model-card claims summarized by secondary indexes",
+        "confidence": "MEDIUM"
+      },
+      {
+        "model": "GLM-5.4",
+        "provider": "Z.ai",
+        "event_date": "2026-12-02",
+        "status": "API released; weights planned",
+        "context_window": "1M tokens (source-reported)",
+        "pricing": "Reported $1.40/M input, $4.40/M output",
+        "tags": [
+          "coding",
+          "agentic AI",
+          "reasoning"
+        ],
+        "source_ids": [
+          "src-dec-models-02",
+          "src-dec-roundup-02"
+        ],
+        "evidence_type": "provider announcement summarized by secondary indexes",
+        "confidence": "MEDIUM"
+      },
+      {
+        "model": "Ergo",
+        "provider": "Amazon",
+        "event_date": "2026-12-01",
+        "status": "announced; Bedrock availability reported",
+        "tags": [
+          "open-weight",
+          "agentic coding",
+          "professional work"
+        ],
+        "source_ids": [
+          "src-dec-market-02"
+        ],
+        "evidence_type": "Reuters reporting of company announcement",
+        "confidence": "MEDIUM",
+        "notes": "Trainium3SR throughput and efficiency statements are provider claims, not independent benchmark results."
+      }
+    ],
+    "agentic_ai_monthly_updates": [
+      {
+        "name": "AWS AgentCore managed tool connections",
+        "provider": "AWS",
+        "event_date": "2026-12-02",
+        "status": "public preview",
+        "capability": "Managed external tool connections for AgentCore harness",
+        "source_ids": [
+          "src-dec-agent-01"
+        ],
+        "confidence": "LOW",
+        "notes": "Secondary ecosystem digest lead; primary AWS release note not independently checked."
+      },
+      {
+        "name": "LangSmith Tool Gateway",
+        "provider": "LangChain",
+        "event_date": "2026-12-02",
+        "status": "public beta",
+        "capability": "Managed tool gateway for agent platform",
+        "source_ids": [
+          "src-dec-agent-01"
+        ],
+        "confidence": "LOW",
+        "notes": "Secondary ecosystem digest lead; primary release note not independently checked."
+      },
+      {
+        "name": "ngrok MCP Gateway",
+        "provider": "ngrok",
+        "event_date": "2026-12-01",
+        "status": "announced",
+        "capability": "MCP gateway via AI Gateway",
+        "source_ids": [
+          "src-dec-agent-01"
+        ],
+        "confidence": "LOW",
+        "notes": "Secondary ecosystem digest lead."
+      },
+      {
+        "name": "Agent Plugins 1.0.0",
+        "provider": "Agent Plugins ecosystem",
+        "event_date": "2026-12-05",
+        "status": "release reported",
+        "capability": "Vendor-neutral packaging format for agent plugins and skills",
+        "source_ids": [
+          "src-dec-agent-01"
+        ],
+        "confidence": "LOW",
+        "notes": "Secondary ecosystem digest lead; verify project governance and license."
+      },
+      {
+        "name": "Gemini CLI A2A server authentication update",
+        "provider": "Google",
+        "event_date": "2026-12-02",
+        "status": "release reported",
+        "capability": "Bearer-token authentication and input validation for A2A server",
+        "source_ids": [
+          "src-dec-agent-02"
+        ],
+        "confidence": "MEDIUM",
+        "notes": "Upgrade guidance should be checked against official release and affected versions."
+      },
+      {
+        "name": "Claude Code remote MCP connector registration",
+        "provider": "Anthropic",
+        "event_date": "2026-12-03",
+        "status": "release reported",
+        "capability": "CLI support to register remote MCP server as claude.ai connector",
+        "source_ids": [
+          "src-dec-agent-01"
+        ],
+        "confidence": "LOW",
+        "notes": "Secondary ecosystem digest lead."
+      }
+    ],
+    "agentic_ai_register_schema": {
+      "required_fields": [
+        "agent_id",
+        "name",
+        "provider",
+        "version",
+        "host_platform",
+        "supported_models",
+        "tools_protocols",
+        "orchestration_pattern",
+        "memory_state",
+        "identity_delegation",
+        "permission_model",
+        "sandbox_isolation",
+        "human_approval",
+        "durable_execution",
+        "observability",
+        "evaluation",
+        "deployment_options",
+        "data_boundaries",
+        "pricing",
+        "maturity",
+        "incidents",
+        "source_ids"
+      ],
+      "tracked_protocols": [
+        "MCP",
+        "A2A",
+        "Agora",
+        "ANP",
+        "other emerging agent interoperability protocols"
+      ],
+      "notes": "Populate only fields supported by evidence; unknown values remain null or not_reported."
+    },
+    "model_benchmarking": {
+      "benchmark_date": "2026-12-30",
+      "models_compared": [],
+      "independent_leaderboards": [],
+      "provider_reported_results": [],
+      "benchmark_results": [],
+      "banking_workload_evaluations": [
+        {
+          "workload": "Loan/document extraction",
+          "status": "proposed_not_executed",
+          "metrics": [
+            "field accuracy",
+            "exception recall",
+            "evidence fidelity",
+            "PII leakage",
+            "reviewer effort",
+            "cost per accepted outcome"
+          ]
+        },
+        {
+          "workload": "Policy retrieval and RAG",
+          "status": "proposed_not_executed",
+          "metrics": [
+            "recall@k",
+            "precision@k",
+            "faithfulness",
+            "citation correctness",
+            "prompt-injection resilience"
+          ]
+        },
+        {
+          "workload": "Covenant analysis and credit memo support",
+          "status": "proposed_not_executed",
+          "metrics": [
+            "clause recall",
+            "calculation accuracy",
+            "evidence traceability",
+            "unsupported inference rate",
+            "human override"
+          ]
+        },
+        {
+          "workload": "Fraud/AML analyst assistance",
+          "status": "proposed_not_executed",
+          "metrics": [
+            "alert triage quality",
+            "false negative/positive rates",
+            "evidence provenance",
+            "privacy leakage",
+            "auditability"
+          ]
+        },
+        {
+          "workload": "Coding and operations agents",
+          "status": "proposed_not_executed",
+          "metrics": [
+            "task completion",
+            "test pass rate",
+            "unauthorized action rate",
+            "sandbox escape resistance",
+            "latency",
+            "cost per accepted outcome"
+          ]
+        }
+      ],
+      "limitations_and_caveats": [
+        "No comparable, independently reproduced December 2026 cross-model score set was verified in this backfill.",
+        "Provider-reported scores must remain separate from independent evaluations.",
+        "Do not infer model ranking from release announcements, model specifications or incompatible leaderboard runs.",
+        "Banking workload suites are proposed test plans; no bank-specific evaluation is claimed to have been executed."
+      ]
+    },
+    "security_vulnerability_register": [
+      {
+        "id": "CVE-2026-140348",
+        "component": "PraisonAI",
+        "date": "2026-12-01",
+        "type": "vulnerability disclosure",
+        "summary": "Authentication enforcement reportedly bypassable on routes outside /api/; unauthenticated agent/session actions possible in affected versions.",
+        "fix": "Reported fixed in 0.3.155",
+        "source_ids": [
+          "src-dec-agent-02"
+        ],
+        "status": "reported vulnerability; exploitation not established by this source"
+      },
+      {
+        "id": "CVE-2026-140425",
+        "component": "NousResearch Hermes Agent",
+        "date": "2026-12-01",
+        "type": "vulnerability disclosure",
+        "summary": "Dashboard origin/CORS/WebSocket checks reportedly permitted cross-origin token theft and shell-command execution in affected versions.",
+        "fix": "Reported fixed in 0.22.7",
+        "source_ids": [
+          "src-dec-agent-02"
+        ],
+        "status": "reported vulnerability; no confirmed breach evidence in source"
+      },
+      {
+        "id": "CVE-2026-142487",
+        "component": "Joinly MCP server",
+        "date": "2026-12-05",
+        "type": "vulnerability disclosure",
+        "summary": "Unauthenticated remote code execution reported in affected versions.",
+        "fix": "Reported fixed in 0.5.4",
+        "source_ids": [
+          "src-dec-agent-01"
+        ],
+        "status": "reported vulnerability; exploitation not established"
+      },
+      {
+        "id": "CVE-2026-144960",
+        "component": "n8n-mcp",
+        "date": "2026-12-04",
+        "type": "vulnerability disclosure",
+        "summary": "Prototype pollution reported in versions before 2.98.1.",
+        "fix": "Reported fixed in 2.98.1",
+        "source_ids": [
+          "src-dec-agent-03"
+        ],
+        "status": "aggregator listing; validate against NVD/vendor advisory"
+      },
+      {
+        "id": "CVE-2026-144453",
+        "component": "AgentCrew",
+        "date": "2026-12-04",
+        "type": "vulnerability disclosure",
+        "summary": "SSRF and local file read reported in affected versions.",
+        "fix": "Not confirmed in checked summary",
+        "source_ids": [
+          "src-dec-agent-03"
+        ],
+        "status": "aggregator listing; validate affected versions and fix"
+      },
+      {
+        "id": "CVE-2026-128877 / CVE-2026-128876",
+        "component": "IBM Langflow OSS",
+        "date": "2026-12-03",
+        "type": "vulnerability disclosure",
+        "summary": "SSRF and MCP tool-listing authorization issues reported in affected versions.",
+        "fix": "Not confirmed in checked summary",
+        "source_ids": [
+          "src-dec-agent-03"
+        ],
+        "status": "aggregator listing; validate against IBM advisory"
+      }
+    ],
+    "market_and_infrastructure_signals": [
+      {
+        "date": "2026-12-01",
+        "item": "Amazon announced Ergo open-weight model and Trainium3SR inference chip.",
+        "source_ids": [
+          "src-dec-market-02"
+        ],
+        "status": "reported_company_announcement",
+        "caveat": "Performance claims require independent benchmark validation."
+      },
+      {
+        "date": "2026-12-04",
+        "item": "US chip export controls prompted tighter bank scrutiny of Asia AI data-centre financing.",
+        "source_ids": [
+          "src-dec-market-01"
+        ],
+        "status": "Reuters_reported"
+      },
+      {
+        "date": "2026-12-18",
+        "item": "South Korea outlined ambitions to export domestic AI infrastructure, models and applications, with agentic AI as a competitive priority.",
+        "source_ids": [
+          "src-dec-market-05"
+        ],
+        "status": "Reuters_reported"
+      },
+      {
+        "date": "2026-12-30",
+        "item": "Reuters reported a possible Oracle/Broadcom financing arrangement for OpenAI Jalapeño chips; Reuters said it could not independently verify the report.",
+        "source_ids": [
+          "src-dec-market-03"
+        ],
+        "status": "unverified_report_not_confirmed"
+      }
+    ],
+    "science_and_industry_collaborations": [
+      {
+        "date": "2026-12-03",
+        "parties": [
+          "Hansa Biopharma",
+          "Insilico Medicine"
+        ],
+        "development": "AI-designed enzyme discovery collaboration",
+        "source_ids": [
+          "src-dec-research-01"
+        ],
+        "status": "company-announced"
+      }
+    ],
+    "coverage_status": "finalized_with_partial_coverage",
+    "source_edition_ids": []
+  },
+  "source_registry": [
+    {
+      "source_id": "S1",
+      "publisher": "OpenAI",
+      "title": "Model Release Notes — December 2026",
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "published_or_updated": "2026-12-11"
+    },
+    {
+      "source_id": "S3",
+      "publisher": "Anthropic",
+      "title": "Claude Opus 5.6 and Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "published_or_updated": "2026-12-21"
+    },
+    {
+      "source_id": "S5",
+      "publisher": "Google DeepMind",
+      "title": "Gemini Live 1 and Live Duplex 1",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "published_or_updated": "2026-12-16"
+    },
+    {
+      "source_id": "S6",
+      "publisher": "Google",
+      "title": "Introducing Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "published_or_updated": "2026-12-18"
+    },
+    {
+      "source_id": "S8",
+      "publisher": "Reuters",
+      "title": "Amazon and Lila Sciences AI discovery partnership",
+      "url": "https://www.reuters.com/business/amazon-taps-ai-startup-lila-sciences-find-new-materials-100-million-deal-2026-12-01/",
+      "published_or_updated": "2026-12-01"
+    },
+    {
+      "source_id": "S9",
+      "publisher": "Reuters",
+      "title": "Chip curbs and AI data-centre financing scrutiny",
+      "url": "https://www.reuters.com/business/finance/new-us-chip-curbs-prompt-tighter-bank-scrutiny-asia-ai-data-centre-financing-2026-12-04/",
+      "published_or_updated": "2026-12-04"
+    },
+    {
+      "source_id": "S10",
+      "publisher": "Reuters",
+      "title": "Japan AI data-centre capacity plan",
+      "url": "https://www.reuters.com/technology/japan-targets-20-gw-new-ai-data-centre-capacity-2035-under-growth-plan-2026-12-08/",
+      "published_or_updated": "2026-12-08"
+    },
+    {
+      "source_id": "S13",
+      "publisher": "Reuters",
+      "title": "NRG long-term power agreement for AI hyperscaler",
+      "url": "https://www.reuters.com/business/energy/nrg-invest-32-billion-texas-gas-plant-ai-data-center-deal-2026-12-30/",
+      "published_or_updated": "2026-12-30"
+    },
+    {
+      "source_id": "S14",
+      "publisher": "Reuters",
+      "title": "Domyn leads Italy AI gigafactory bid",
+      "url": "https://www.reuters.com/legal/litigation/domyn-leads-italys-bid-host-eu-ai-gigafactory-2026-12-30/",
+      "published_or_updated": "2026-12-30"
+    },
+    {
+      "source_id": "src-dec-models-01",
+      "url": "https://theaiengineering.com/releases/2026/12",
+      "publisher": "The AI Engineering",
+      "title": "AI models released in December 2026",
+      "source_type": "secondary release index",
+      "checked_at": "2026-12-30",
+      "supports": [
+        "December model release discovery"
+      ],
+      "caveat": "Discovery index; verify individual claims against linked provider announcements."
+    },
+    {
+      "source_id": "src-dec-models-02",
+      "url": "https://durabilitycurve.com/chart/releases/2026-12/",
+      "publisher": "The Durability Curve",
+      "title": "AI model releases in December 2026",
+      "source_type": "secondary release index",
+      "checked_at": "2026-12-30",
+      "supports": [
+        "Model release dates, lifecycle and pricing leads"
+      ],
+      "caveat": "Secondary compilation; individual model details require primary-source verification."
+    },
+    {
+      "source_id": "src-dec-agent-01",
+      "url": "https://newruntime.com/weeks/2026-w49/",
+      "publisher": "New Runtime",
+      "title": "Week in review: Nov 30 – Dec 6, 2026",
+      "source_type": "technical ecosystem digest",
+      "checked_at": "2026-12-30",
+      "supports": [
+        "Agent ecosystem and developer tool release discovery"
+      ],
+      "caveat": "Discovery source; not all listed projects independently verified."
+    },
+    {
+      "source_id": "src-dec-agent-02",
+      "url": "https://mindpattern.ai/briefings/2026-12-02",
+      "publisher": "MindPattern",
+      "title": "AI briefing, Dec 2: agentic security and ecosystem",
+      "source_type": "technical security digest",
+      "checked_at": "2026-12-30",
+      "supports": [
+        "Agent security advisories and protocol security leads"
+      ],
+      "caveat": "Use linked CVE/vendor advisories as authoritative records; summary is not itself proof of exploitation."
+    },
+    {
+      "source_id": "src-dec-agent-03",
+      "url": "https://blueradius.io/research/mcp-security-advisories",
+      "publisher": "BlueRadius",
+      "title": "MCP Security Advisories",
+      "source_type": "security advisory aggregator",
+      "checked_at": "2026-12-30",
+      "supports": [
+        "MCP server vulnerability discovery"
+      ],
+      "caveat": "Aggregator; validate CVE IDs, affected versions and fixes against NVD/vendor/GHSA."
+    },
+    {
+      "source_id": "src-dec-policy-01",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2214212626002759",
+      "publisher": "Journal of Information Security and Applications",
+      "title": "Security threat modeling for emerging AI-agent protocols",
+      "source_type": "peer-reviewed research article",
+      "checked_at": "2026-12-30",
+      "supports": [
+        "Comparative security analysis of MCP, A2A, Agora and ANP"
+      ]
+    },
+    {
+      "source_id": "src-dec-market-01",
+      "url": "https://www.reuters.com/business/finance/new-us-chip-curbs-prompt-tighter-bank-scrutiny-asia-ai-data-centre-financing-2026-12-04/",
+      "publisher": "Reuters",
+      "title": "New US chip curbs prompt tighter bank scrutiny of Asia AI data centre financing",
+      "source_type": "newswire",
+      "checked_at": "2026-12-30",
+      "supports": [
+        "Export control and AI infrastructure financing impact"
+      ]
+    },
+    {
+      "source_id": "src-dec-market-02",
+      "url": "https://www.reuters.com/business/retail-consumer/amazon-unveils-new-open-weight-ai-model-faster-chip-annual-conference-2026-12-01/",
+      "publisher": "Reuters",
+      "title": "Amazon unveils new open-weight AI model, faster chip at annual conference",
+      "source_type": "newswire",
+      "checked_at": "2026-12-30",
+      "supports": [
+        "Amazon Ergo model and Trainium3SR announcement"
+      ],
+      "caveat": "Provider claims about throughput and energy require independent validation."
+    },
+    {
+      "source_id": "src-dec-market-03",
+      "url": "https://www.reuters.com/technology/oracle-borrowing-up-16-billion-buy-openais-jalapeo-chips-information-2026-12-30/",
+      "publisher": "Reuters",
+      "title": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips, report says",
+      "source_type": "newswire",
+      "checked_at": "2026-12-30",
+      "supports": [
+        "Reported custom-chip financing arrangement"
+      ],
+      "caveat": "Reuters could not independently verify the reported arrangement; treat as reported/alleged, not confirmed."
+    },
+    {
+      "source_id": "src-dec-market-04",
+      "url": "https://www.reuters.com/business/anthropic-expands-claude-safeguards-block-pretraining-research-2026-12-19/",
+      "publisher": "Reuters",
+      "title": "Anthropic expands Claude safeguards on AI research",
+      "source_type": "newswire",
+      "checked_at": "2026-12-30",
+      "supports": [
+        "Frontier model safeguard policy and training research controls"
+      ]
+    },
+    {
+      "source_id": "src-dec-market-05",
+      "url": "https://www.reuters.com/world/asia-pacific/south-korea-eyes-ai-exports-foreign-interest-grows-deputy-pm-says-2026-12-18/",
+      "publisher": "Reuters",
+      "title": "South Korea eyes AI exports as foreign interest grows",
+      "source_type": "newswire",
+      "checked_at": "2026-12-30",
+      "supports": [
+        "Regional AI industrial policy and export strategy"
+      ]
+    },
+    {
+      "source_id": "src-dec-research-01",
+      "url": "https://www.hansabiopharma.com/files/Main/1219/4432823/2026-12-03-hansa--insilico-ai-discovery.pdf",
+      "publisher": "Hansa Biopharma",
+      "title": "Hansa Biopharma and Insilico Medicine to Create Novel AI-Designed Enzymes",
+      "source_type": "company press release",
+      "checked_at": "2026-12-30",
+      "supports": [
+        "AI-enabled enzyme discovery collaboration"
+      ]
+    },
+    {
+      "source_id": "src-dec-roundup-01",
+      "url": "https://radicaldatascience.ai/2026/12/28/ai-news-briefs-bulletin-board-for-december-2026/",
+      "publisher": "Radical Data Science",
+      "title": "AI News Briefs Bulletin Board for December 2026",
+      "source_type": "secondary news roundup",
+      "checked_at": "2026-12-30",
+      "supports": [
+        "Open model, research and industry leads"
+      ],
+      "caveat": "Discovery only; verify every item with primary sources."
+    },
+    {
+      "source_id": "src-dec-roundup-02",
+      "url": "https://retroaitracker.com/news/2026-12",
+      "publisher": "Retro AI Tracker",
+      "title": "AI news in December 2026",
+      "source_type": "secondary news roundup",
+      "checked_at": "2026-12-30",
+      "supports": [
+        "Creative AI, device, model and platform leads"
+      ],
+      "caveat": "Discovery only; verify every item with primary sources."
+    }
+  ],
+  "corrections": [],
+  "coverage_audit": [
+    {
+      "area": "Global model ecosystem",
+      "status": "PARTIAL",
+      "notes": "Official OpenAI, Anthropic and Google sources checked; other providers not exhaustively checked."
+    },
+    {
+      "area": "Science, compute, energy and investment",
+      "status": "PARTIAL",
+      "notes": "Selected Reuters reporting checked; not a comprehensive market database sweep."
+    },
+    {
+      "area": "Regulation, CVEs and confirmed incidents",
+      "status": "NOT CHECKED",
+      "notes": "No comprehensive regulator/CERT/NVD/breach-register review completed; no absence claim is made."
+    },
+    {
+      "date": "2026-12-30",
+      "scope": "Expanded December backfill pass",
+      "status": "PARTIAL",
+      "checked_source_families": [
+        "secondary model release indexes",
+        "technical agent ecosystem digest",
+        "agent security digests/aggregator",
+        "selected Reuters business/technology coverage",
+        "company collaboration press release",
+        "selected research publication"
+      ],
+      "not_fully_checked": [
+        "all official provider blogs and changelogs",
+        "all GitHub releases and commits",
+        "all Hugging Face model cards",
+        "NVD/CISA primary CVE records",
+        "independent benchmark leaderboards",
+        "non-English regional sources",
+        "all regulatory and standards bodies"
+      ],
+      "note": "This is a materially expanded backfill, not a claim of complete global coverage."
+    }
+  ]
+}

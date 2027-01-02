@@ -7,8 +7,8 @@ export const PUBLICATIONS = {
     subtitle: 'Architecture & Engineering',
     description: 'Technical intelligence for Azure-first enterprise architecture and engineering.',
     color: 'cyan',
-    manifest: `${import.meta.env.BASE_URL}data/genai-intelligence/weekly/index.json`,
-    fallback: '2026-12-28.json'
+    monthlyManifest: `${import.meta.env.BASE_URL}data/genai-intelligence/monthly/index.json`,
+    manifest: `${import.meta.env.BASE_URL}data/genai-intelligence/weekly/index.json`
   },
   horizon: {
     id: 'horizon',
@@ -17,8 +17,8 @@ export const PUBLICATIONS = {
     subtitle: 'Strategic & Industry Intelligence',
     description: 'Global AI developments, strategic architecture and banking leadership.',
     color: 'violet',
-    manifest: `${import.meta.env.BASE_URL}data/ai-horizon/weekly/index.json`,
-    fallback: '2026-12-28.json'
+    monthlyManifest: `${import.meta.env.BASE_URL}data/ai-horizon/monthly/index.json`,
+    manifest: `${import.meta.env.BASE_URL}data/ai-horizon/weekly/index.json`
   }
 }
 
@@ -36,6 +36,11 @@ export function normalizeManifest(raw, publication) {
 
 export function validateEdition(data, publicationId) {
   if (!data || typeof data !== 'object' || Array.isArray(data)) return 'JSON root must be an object.'
+  if (Array.isArray(data.weekly_briefings) && data.monthly_intelligence && typeof data.monthly_intelligence === 'object' && !Array.isArray(data.monthly_intelligence)) {
+    if (!data.weekly_briefings.every(week => week && typeof week === 'object' && !Array.isArray(week))) return 'Monthly edition weekly_briefings must contain objects.'
+    if (!Array.isArray(data.source_registry)) return 'Monthly edition source_registry must be an array.'
+    return null
+  }
   if (publicationId === 'horizon') {
     const required = ['edition','issueType','date','coverage','cutoff','title','audience','tags','metrics','signals','sections','benchmarking','banking','directorPath','watchlist','methodology']
     const hasCutoff = data.cutoff || data.coverage?.cutoff || data.reporting?.cutoff
@@ -55,6 +60,7 @@ export function validateEdition(data, publicationId) {
 }
 
 export function getDate(data) {
+  if (data?.year && data?.month) return `${data.year}-${String(data.month).padStart(2,'0')}`
   return data?.date || data?.edition || data?.editionDate || 'Undated'
 }
 export function getCoverage(data) {
@@ -71,7 +77,15 @@ export function getCutoff(data) {
 }
 
 export function getSignals(data) {
-  return Array.isArray(data?.signals) ? data.signals : []
+  if (Array.isArray(data?.signals)) return data.signals
+  if (Array.isArray(data?.weekly_briefings)) {
+    return data.weekly_briefings.flatMap(week =>
+      ['now','next','future','action'].flatMap(category =>
+        Array.isArray(week?.[category]) ? week[category] : []
+      )
+    )
+  }
+  return []
 }
 export function getSections(data) {
   return Array.isArray(data?.sections) ? data.sections : []
